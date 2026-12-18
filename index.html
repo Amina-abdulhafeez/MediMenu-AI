@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediMenu AI — AI-Powered Restaurant Menu Analysis, Personalized Food Ranking and Health Management System for Diabetic and Cardiac Patients.">
+  <title>MediMenu AI — Scan Smart. Eat Better. Live Healthier.</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Typography: Outfit Display + Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/dashboard.css?v=13">
+  <link rel="stylesheet" href="css/responsive.css?v=13">
+  <link rel="stylesheet" href="css/motion.css?v=13">
+  <link rel="stylesheet" href="css/dark-mode.css?v=13">
+
+  <!-- Chart.js, Tesseract.js, jsPDF & GSAP 3 + ScrollTrigger (Free Client-Side CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       PAGE 1: PREMIUM LANDING PAGE
+       ===================================================================== -->
+  <div id="view-landing" class="view-animate">
+    <header class="landing-nav">
+      <div class="container landing-nav-inner">
+        <a href="#top" class="brand-lockup">
+          <img src="assets/logo.svg" alt="MediMenu AI Logo">
+          <div class="brand-text">
+            <span class="brand-name">MediMenu AI</span>
+            <span class="brand-tagline">Scan Smart. Eat Better. Live Healthier.</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="landing-nav-links" aria-label="Landing Navigation">
+          <a href="#top">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-watch-demo-nav" data-action="watch-demo" aria-label="Watch Guided Demo">
+            <span class="nav-demo-dot" aria-hidden="true"></span> Watch Demo
+          </button>
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle dark mode">
+            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="get-started">Get Started</button>
+          <button type="button" class="btn-icon mobile-menu-toggle" id="landing-mobile-menu-btn" aria-label="Toggle navigation menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Hero Section: Photorealistic Luxury Food Experience -->
+      <section class="hero-section hero-cinema-section" id="top" data-cinema-mood="burger">
+        <div class="container hero-grid">
+          <div class="hero-copy-col">
+            <span class="hero-eyebrow word-reveal">Intelligent Dining Companion</span>
+            <h1 class="hero-title hero-ad-title">
+              <span class="hero-title-line"><span class="word-reveal">EVERY</span> <span class="word-reveal accent-gold">BITE.</span></span>
+              <span class="hero-title-line"><span class="word-reveal">A</span> <span class="word-reveal">SMARTER</span> <span class="word-reveal accent-grad">CHOICE.</span></span>
+            </h1>
+            <p class="hero-subtitle hero-cinema-sub">
+              Discover what is on your plate with intelligent nutrition analysis and personalized dining insights.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg btn-magnetic" data-action="get-started">
+                Get Started Free
+              </button>
+              <button type="button" class="btn btn-cinema-outline btn-lg btn-magnetic" id="hero-watch-demo-btn" data-action="watch-demo">
+                <span aria-hidden="true">&#9654;</span> Watch Live Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- 60% Photorealistic Multilayer Burger Video + Grilled Tikka Cinema Stage -->
+          <div class="hero-3d-stage hero-photo-stage" id="hero-3d-stage" aria-label="Synchronized burger AI nutrition analysis and grilled chicken tikka comparison">
+            <!-- Layer 1: Full-Width Blurred Matching Video Flames Canvas -->
+            <canvas id="hero-burger-bg-canvas" class="hero-burger-bg-canvas" width="640" height="520" aria-hidden="true"></canvas>
+
+            <!-- Layer 2: Charcoal Depth, Flame Ambient & Smoke/Embers Backdrop -->
+            <div class="hero-stage-backdrop" aria-hidden="true"></div>
+            <div class="hero-cursor-glow" aria-hidden="true"></div>
+
+            <!-- Subtle Editorial Background Typography Behind Food -->
+            <div class="hero-poster-words" aria-hidden="true">
+              <span id="hero-bg-word-a" class="poster-word-top">KNOW YOUR</span>
+              <span id="hero-bg-word-b" class="poster-word-btm">BITE</span>
+            </div>
+
+            <!-- Layer 3: Sharp Feathered Foreground Burger Video (Scene 1: 0.0 - 9.2s) -->
+            <div id="hero-burger-video-wrap" class="hero-burger-video-wrap">
+              <div class="burger-flame-ambient" aria-hidden="true"></div>
+              <video id="hero-burger-video" class="hero-burger-video" src="assets/videos/burger.mp4" autoplay muted playsinline preload="auto" aria-label="Flame-grilled cheeseburger floating ingredients assembly"></video>
+              <div class="burger-edge-blend" aria-hidden="true"></div>
+            </div>
+
+            <!-- Scene 2: Uncropped Centered Grilled Chicken Tikka & Fresh Vegetables Plate -->
+            <div id="hero-plate-shadow-real" class="hero-plate-shadow-real" style="opacity:0" aria-hidden="true"></div>
+            <div class="hero-plates-wrap" style="opacity:0;visibility:hidden">
+              <img id="hero-plate-tikka" src="assets/images/food/dish-tikka-photo.webp" alt="Grilled Chicken Tikka and fresh vegetable meal" class="hero-main-plate">
+              <div id="hero-gold-shimmer" class="hero-gold-shimmer" aria-hidden="true"></div>
+            </div>
+
+            <!-- Outer-Orbit Botanical Ingredient Cutouts (Scene 2 Tikka — keeps chicken pieces clear) -->
+            <div id="hero-ingredients-layer" class="hero-ingredients-layer" aria-hidden="true"></div>
+
+            <!-- Volumetric Environmental FX Canvas (Smoke Sweep, Subtle Embers, Steam, ECG & Particles) -->
+            <canvas id="hero-fx-canvas" class="hero-webgl-canvas"></canvas>
+
+            <!-- Champagne Gold Scanner Corner Brackets, Status Pill & Assembly Energy Ring -->
+            <div id="burger-scan-brackets" class="burger-scan-brackets" aria-hidden="true">
+              <span class="bs-corner tl"></span>
+              <span class="bs-corner tr"></span>
+              <span class="bs-corner bl"></span>
+              <span class="bs-corner br"></span>
+            </div>
+            <div id="burger-impact-ring" class="burger-impact-ring" aria-hidden="true"></div>
+            <div id="burger-ai-status" class="burger-ai-status" role="status" aria-live="polite">
+              <span class="ai-pulse-dot" aria-hidden="true"></span>
+              <span id="burger-ai-status-text">Detecting ingredients...</span>
+            </div>
+
+            <!-- Subtle Warm Amber Scanner Beam -->
+            <div id="hero-scanner-laser" class="hero-scanner-laser" aria-hidden="true"></div>
+
+            <!-- Calibrated 1.3px Gold/Ivory SVG Connectors + Ingredient Labels + Whole-Meal Cards -->
+            <svg id="hero-svg-lines" class="hero-svg-lines" aria-hidden="true"></svg>
+            <div id="burger-ing-overlay" class="burger-ing-overlay"></div>
+            <div id="hero-explosion-overlay" class="hero-explosion-overlay"></div>
+
+            <!-- Compact Warm-Glass Health Insights Panel Outside Main Food Silhouette -->
+            <aside id="burger-insights-panel" class="burger-insights-panel" aria-label="Estimated Burger Nutrition Insights">
+              <div class="bi-panel-head">
+                <span class="bi-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="bi-check-path" d="M4 10.5l4 4 8-9"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Nutrition Analysis Complete</strong>
+                  <small>Est. per 240 g serving &bull; USDA Reference</small>
+                </div>
+              </div>
+              <div id="burger-insights-tags" class="bi-insights-tags">
+                <span class="bi-tag tag-flame">High Sodium</span>
+                <span class="bi-tag tag-gold">Protein Source</span>
+                <span class="bi-tag tag-toasted">Saturated Fat Awareness</span>
+                <span class="bi-tag tag-ivory">Carb Awareness</span>
+              </div>
+              <button type="button" class="burger-alt-cta" id="burger-explore-alt-btn">
+                <span>Explore Healthier Alternatives</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </aside>
+
+            <!-- Botanical Alternative Choice Pill & Health Visuals (Scene 2 Tikka & Health) -->
+            <div id="hero-alt-transform-card" class="hero-alt-transform-card">
+              <span class="tikka-choice-pill">Grilled Balance &bull; Botanical Selection</span>
+              <strong>Grilled Chicken Tikka &amp; Veggies (Est.)</strong>
+              <span>365 kcal &bull; 42 g Protein &bull; 14 g Carbs &bull; 410 mg Na</span>
+            </div>
+
+            <!-- Scene 5 Translucent Dimensional Health Visuals (Heart + Glass Glucose Droplet) -->
+            <div id="hero-health-duo" class="hero-health-duo" aria-hidden="true">
+              <div class="cinema-glass-heart">
+                <svg viewBox="0 0 180 180" width="136" height="140">
+                  <defs>
+                    <radialGradient id="cinemaHeartGrad" cx="35%" cy="30%" r="72%">
+                      <stop offset="0%" stop-color="#FF587E" stop-opacity="0.96"/>
+                      <stop offset="52%" stop-color="#794CFF" stop-opacity="0.90"/>
+                      <stop offset="100%" stop-color="#20D9F5" stop-opacity="0.72"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M90 52 C66 36, 36 54, 38 92 C40 130, 74 156, 94 170 C122 154, 150 124, 146 88 C142 54, 114 36, 90 52 Z"
+                        fill="url(#cinemaHeartGrad)" stroke="rgba(255,255,255,0.58)" stroke-width="2.5"/>
+                  <ellipse cx="66" cy="80" rx="12" ry="22" transform="rotate(-24 66 80)" fill="#FFFFFF" opacity="0.28"/>
+                </svg>
+              </div>
+              <div class="cinema-glass-droplet">
+                <svg viewBox="0 0 120 140" width="84" height="98">
+                  <defs>
+                    <radialGradient id="cinemaDropGrad" cx="36%" cy="36%" r="68%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                      <stop offset="32%" stop-color="#20D9F5" stop-opacity="0.95"/>
+                      <stop offset="78%" stop-color="#794CFF" stop-opacity="0.86"/>
+                      <stop offset="100%" stop-color="#38E6A1" stop-opacity="0.85"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M60 12 C60 12, 98 62, 98 92 C98 114, 81 130, 60 130 C39 130, 22 114, 22 92 C22 62, 60 12, 60 12 Z"
+                        fill="url(#cinemaDropGrad)" stroke="rgba(255,255,255,0.62)" stroke-width="2"/>
+                  <ellipse cx="46" cy="80" rx="8" ry="18" transform="rotate(-18 46 80)" fill="#FFFFFF" opacity="0.34"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Hover Tooltip & Scene 5 Caption -->
+            <div id="hero-hover-tooltip" class="hero-hover-tooltip" role="status" aria-live="polite"></div>
+            <div id="hero-health-caption" class="hero-health-caption">
+              <span class="badge badge-info">Illustrative Health Visual &bull; Educational Context Only</span>
+            </div>
+
+            <!-- Cinema Controls Bar -->
+            <div class="hero-cinema-controls">
+              <span id="hero-scene-pill" class="hero-scene-pill">Scene 01 &bull; Food Detection</span>
+              <div class="hero-scene-dots" role="group" aria-label="Animation scene selector">
+                <button type="button" class="scene-dot active" data-scene-jump="01" title="Scene 01: Food Detection" aria-label="Scene 01"></button>
+                <button type="button" class="scene-dot" data-scene-jump="02" title="Scene 02: Ingredient Analysis" aria-label="Scene 02"></button>
+                <button type="button" class="scene-dot" data-scene-jump="03" title="Scene 03: Burger Assembly" aria-label="Scene 03"></button>
+                <button type="button" class="scene-dot" data-scene-jump="04" title="Scene 04: Nutrition Reveal" aria-label="Scene 04"></button>
+                <button type="button" class="scene-dot" data-scene-jump="05" title="Scene 05: Grilled Tikka & Health" aria-label="Scene 05"></button>
+              </div>
+              <button type="button" class="hero-ctrl-btn" id="hero-pause-btn" aria-label="Pause animation">&#10074;&#10074; Pause</button>
+              <button type="button" class="hero-ctrl-btn" id="hero-replay-btn" aria-label="Replay animation from start">&#8635; Replay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Problem & Solution -->
+      <section class="section section-alt" id="about">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Why MediMenu AI Exists</span>
+            <h2 class="section-title">Turning Unclear Restaurant Menus Into Clear Nutritional Context</h2>
+            <p class="section-desc">
+              Dining out shouldn't mean guessing hidden sodium, refined carbohydrates, or saturated fat.
+            </p>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="panel-card panel-problem">
+              <div class="panel-icon-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <h3 style="margin:0 0 10px;font-size:1.25rem;">The Dining Challenge</h3>
+              <p style="margin:0;color:var(--text-secondary);">
+                Most local and international restaurant menus list only dish titles and prices—without carbohydrates,
+                glycemic impact, added sugars, or sodium counts.
+              </p>
+              <ul class="check-list">
+                <li><span>&bull;</span> <span>Diabetic patients face unexpected blood glucose spikes from hidden starches and glazes.</span></li>
+                <li><span>&bull;</span> <span>Cardiac patients struggle to identify high-sodium gravies and saturated-fat-heavy preparations.</span></li>
+                <li><span>&bull;</span> <span>Language barriers and busy staff make dietary requests difficult to communicate clearly.</span></li>
+              </ul>
+            </article>
+
+            <article class="panel-card panel-solution">
+              <div class="panel-icon-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 style="margin:0 0 10px;font-size:1.25rem;">The MediMenu AI Solution</h3>
+              <p style="margin:0;color:var(--text-secondary);">
+                A free, private, browser-based assistant that connects menu text to structured nutritional references
+                and your personal dietary profile.
+              </p>
+              <ul class="check-list">
+                <li><span>&check;</span> <span>Capture or upload restaurant menus or type dishes manually in seconds.</span></li>
+                <li><span>&check;</span> <span>Explore 14 nutrient metrics with honest verified, estimated, and unavailable labels.</span></li>
+                <li><span>&check;</span> <span>Use the English &amp; Urdu Waiter Card, Portion Calculator, Diet Planner, and Health Tracker.</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Main Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Complete Platform Capabilities</span>
+            <h2 class="section-title">Designed Around Real-World Dining &amp; Daily Health Tracking</h2>
+            <p class="section-desc">
+              Every module runs locally in your browser with accessible controls and transparent nutritional context.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              </div>
+              <h3>Camera &amp; Gallery Menu Scanner</h3>
+              <p>Drag and drop menu photos, capture directly from your camera, or type dishes manually to extract items and PKR prices privately in your browser.</p>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <h3>14-Nutrient Breakdown &amp; Portions</h3>
+              <p>Inspect calories, carbs, fibre, sugars, fats, sodium, cholesterol, and minerals—plus dynamic 0.5x to 2x portion scaling.</p>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+              </div>
+              <h3>Meal Basket &amp; Comparison</h3>
+              <p>Combine dishes into a complete meal basket, compare up to 3 dishes side by side, and view PKR pricing.</p>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3>Weekly Diet Planner</h3>
+              <p>Organize breakfast, snacks, lunch, and dinner across a 7-day calendar with daily nutrition summaries.</p>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <h3>Health Tracker &amp; Reminders</h3>
+              <p>Log blood glucose, blood pressure, heart rate, weight, physical activity, and medication reminders locally.</p>
+            </article>
+
+            <article class="card card-hover feature-card">
+              <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              </div>
+              <h3>English &amp; Urdu Waiter Card</h3>
+              <p>Show clear bilingual dining notes to restaurant staff covering low salt, minimal oil, no added sugar, and allergies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Five-Step Scroll-Based Interactive Storytelling (#how-it-works) -->
+      <section class="section section-alt" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Interactive Visual Storytelling</span>
+            <h2 class="section-title">From Menu Photo to Daily Health Support in 5 Steps</h2>
+            <p class="section-desc">Scroll smoothly or select any step to watch how MediMenu AI transforms dining choices.</p>
+          </div>
+
+          <div class="story-grid">
+            <!-- Scrollable / Clickable 5 Steps Column -->
+            <div class="story-steps-list">
+              <div class="story-step-item is-active" data-story-step="1" tabindex="0" role="button">
+                <span class="story-step-num">Step 01</span>
+                <h3>Menu Unfolds Into View</h3>
+                <p>Capture a menu image or type dishes—your menu opens into readable digital dish rows with PKR pricing.</p>
+              </div>
+              <div class="story-step-item" data-story-step="2" tabindex="0" role="button">
+                <span class="story-step-num">Step 02</span>
+                <h3>Browser Scanner Reads Items</h3>
+                <p>On-device optical recognition detects food names and normalizes spelling variants automatically.</p>
+              </div>
+              <div class="story-step-item" data-story-step="3" tabindex="0" role="button">
+                <span class="story-step-num">Step 03</span>
+                <h3>Personalized Ranking Reorders Dishes</h3>
+                <p>Matched dishes dynamically separate and reorder to surface your lowest-concern meal picks first.</p>
+              </div>
+              <div class="story-step-item" data-story-step="4" tabindex="0" role="button">
+                <span class="story-step-num">Step 04</span>
+                <h3>Meal Enters Digital Basket</h3>
+                <p>Selected dishes move cleanly into your Meal Basket with real-time calories, sodium, carb, and PKR totals.</p>
+              </div>
+              <div class="story-step-item" data-story-step="5" tabindex="0" role="button">
+                <span class="story-step-num">Step 05</span>
+                <h3>Nutrition Connects to Health Tracking</h3>
+                <p>Log consumed meals into your Meal Diary and view illustrative glucose and heart wellness context.</p>
+              </div>
+            </div>
+
+            <!-- Sticky Visual Storyboard Stage -->
+            <div class="story-stage-wrap">
+              <div class="story-stage-viewport" id="story-stage-viewport" data-active-step="1">
+                <div class="story-stage-header">
+                  <span class="badge badge-mint" id="story-stage-badge">Interactive Preview</span>
+                  <span class="form-hint">Demo Workflow Simulation</span>
+                </div>
+
+                <!-- Diorama Scene Elements Animated via Step Attributes -->
+                <div class="story-diorama">
+                  <div class="story-menu-folder">
+                    <div class="story-folder-head">Spice Garden Menu (Demo)</div>
+                    <div class="story-menu-line"><span>Zinger Burger</span><span>PKR 690</span></div>
+                    <div class="story-menu-line"><span>Chicken Biryani</span><span>PKR 680</span></div>
+                    <div class="story-menu-line"><span>Grilled Herb Tikka &amp; Daal</span><span>PKR 780</span></div>
+                    <div class="story-scanner-bar" aria-hidden="true"></div>
+                  </div>
+
+                  <div class="story-ranking-deck">
+                    <div class="story-rank-card story-rank-mid">
+                      <strong>#3 Zinger Burger</strong>
+                      <span>High Na &bull; Fried</span>
+                    </div>
+                    <div class="story-rank-card story-rank-top">
+                      <strong>#1 Grilled Herb Tikka Bowl</strong>
+                      <span>Best Profile Fit</span>
+                    </div>
+                    <div class="story-rank-card">
+                      <strong>#2 Chicken Pulao</strong>
+                      <span>Moderate Fit</span>
+                    </div>
+                  </div>
+
+                  <div class="story-basket-token">
+                    <strong>Digital Meal Basket</strong>
+                    <span>495 kcal &bull; 480 mg Na</span>
+                  </div>
+
+                  <div class="story-health-orb">
+                    <svg viewBox="0 0 180 54" width="180" height="54" aria-hidden="true">
+                      <path d="M6 34 H38 L52 14 L68 46 L82 22 L96 34 H174" fill="none" stroke="#20D9F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="82" cy="22" r="4" fill="#FF587E"/>
+                    </svg>
+                    <span>Illustrative Glucose &amp; Heart Log Ready</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Diabetes & Heart-Health Support -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Condition-Focused Context</span>
+            <h2 class="section-title">Tailored Support for Diabetes &amp; Cardiovascular Care</h2>
+            <p class="section-desc">Clear, educational nutritional indicators—without making medical safety claims.</p>
+          </div>
+
+          <div class="condition-grid">
+            <article class="card condition-card">
+              <div class="condition-header">
+                <span class="feature-icon" style="margin-bottom:0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+                </span>
+                <div>
+                  <h3 style="margin:0;">Diabetes Nutritional Context</h3>
+                  <span class="form-hint">Carbohydrate, Sugar &amp; Fibre Balance</span>
+                </div>
+              </div>
+              <ul class="check-list">
+                <li><span>&check;</span> <span>Highlights total carbohydrates, dietary fibre, total sugar, and added sugar separately.</span></li>
+                <li><span>&check;</span> <span>Helps visualize how halving or adjusting portion sizes lowers meal carbohydrate load.</span></li>
+                <li><span>&check;</span> <span>Supports pairing meals with fasting and post-meal glucose tracking.</span></li>
+              </ul>
+            </article>
+
+            <article class="card condition-card">
+              <div class="condition-header">
+                <span class="feature-icon" style="margin-bottom:0;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </span>
+                <div>
+                  <h3 style="margin:0;">Cardiac Nutritional Context</h3>
+                  <span class="form-hint">Sodium, Saturated Fat &amp; Potassium Awareness</span>
+                </div>
+              </div>
+              <ul class="check-list">
+                <li><span>&check;</span> <span>Flags high-sodium dishes and elevated saturated or trans fat estimates clearly.</span></li>
+                <li><span>&check;</span> <span>Never hides missing trans-fat or added-sugar data as zero; labels it as Unavailable.</span></li>
+                <li><span>&check;</span> <span>Includes blood pressure, heart rate, and medication reminder logging.</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Sample Nutritional Analysis (Clearly Labelled Demo) -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-amber" style="margin-bottom:10px;">Demo Preview &bull; Fictional Sample Data</span>
+            <h2 class="section-title">Sample Nutritional Analysis Preview</h2>
+            <p class="section-desc">
+              See how MediMenu AI presents transparent dish insights, nutrient thresholds, and data confidence.
+            </p>
+          </div>
+
+          <div class="photo-gallery-strip" aria-label="Photorealistic food assets showcase">
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-biryani-photo.webp" alt="Pakistani Chicken Biryani" loading="lazy"><span>Chicken Biryani</span></div>
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-tikka-photo.webp" alt="Grilled Chicken Tikka" loading="lazy"><span>Chicken Tikka</span></div>
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-salmon-photo.webp" alt="Grilled Salmon" loading="lazy"><span>Grilled Salmon</span></div>
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-salad-photo.webp" alt="Fresh Vegetable Salad" loading="lazy"><span>Vegetable Salad</span></div>
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-breakfast-photo.webp" alt="Healthy Breakfast Bowl" loading="lazy"><span>Breakfast Bowl</span></div>
+            <div class="gallery-chip-card"><img src="assets/images/food/dish-fruit-photo.webp" alt="Fresh Fruit Bowl" loading="lazy"><span>Fresh Fruit Bowl</span></div>
+          </div>
+
+          <div class="demo-preview-box">
+            <div class="demo-preview-grid">
+              <div>
+                <img src="assets/images/food/dish-tikka-photo.webp" alt="Grilled Chicken Tikka with Steamed Broccoli, Cucumber & Tomatoes" class="demo-dish-img" style="object-fit:contain;padding:10px;">
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+                  <div>
+                    <span class="badge badge-info">Estimated Nutritional Values (Demo)</span>
+                    <h3 style="margin:8px 0 4px;font-size:1.35rem;">Grilled Chicken Tikka &amp; Steamed Vegetables</h3>
+                    <span class="form-hint">Pakistani &amp; Continental &bull; 1 plated serving (320 g) &bull; PKR 950</span>
+                  </div>
+                </div>
+
+                <div class="nutrient-row">
+                  <div class="nutrient-row-head"><span><strong>Sodium:</strong> 410 mg</span><span class="badge badge-mint">Moderate (18% DV)</span></div>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill level-low" style="width:18%;"></div></div>
+                </div>
+                <div class="nutrient-row">
+                  <div class="nutrient-row-head"><span><strong>Carbohydrates:</strong> 14 g (5.2 g Fibre)</span><span class="badge badge-mint">Low (5% DV)</span></div>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill level-low" style="width:14%;"></div></div>
+                </div>
+                <div class="nutrient-row">
+                  <div class="nutrient-row-head"><span><strong>Saturated Fat:</strong> 3.1 g</span><span class="badge badge-mint">Moderate (16% DV)</span></div>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill level-moderate" style="width:16%;"></div></div>
+                </div>
+                <div class="nutrient-row">
+                  <div class="nutrient-row-head"><span><strong>Added Sugar:</strong> Unavailable (Dry Spice Marinade Varies)</span><span class="badge badge-neutral">Unavailable</span></div>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" style="width:0%;"></div></div>
+                </div>
+
+                <div class="medical-disclaimer" style="margin-top:16px;">
+                  <span>
+                    <strong>Educational Disclaimer:</strong> Sample values are informational estimates and do not claim any dish is medically safe.
+                    Try the interactive Demo Dashboard or create your own private profile to explore more.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Frequently Asked Questions -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Questions &amp; Answers</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-1">
+                <span>Is my personal health information uploaded to a server?</span>
+                <span>+</span>
+              </button>
+              <div id="faq-ans-1" class="faq-answer hidden">
+                No. MediMenu AI has no backend server and does not require email registration. Your profile and health logs are kept only in your browser—and only persisted in localStorage if you give explicit consent.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2">
+                <span>How does MediMenu AI handle missing nutritional values?</span>
+                <span>+</span>
+              </button>
+              <div id="faq-ans-2" class="faq-answer hidden">
+                Missing values (such as unverified added sugar or trans fat in restaurant dishes) are stored as <code>null</code> and explicitly displayed as "Unavailable"—they are never treated as zero.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3">
+                <span>Does MediMenu AI replace medical or dietitian advice?</span>
+                <span>+</span>
+              </button>
+              <div id="faq-ans-3" class="faq-answer hidden">
+                No. MediMenu AI is an educational nutrition and meal-planning project. It never claims a dish is medically safe and always encourages consulting your physician or registered dietitian.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4">
+                <span>How does the client-side AI engine work?</span>
+                <span>+</span>
+              </button>
+              <div id="faq-ans-4" class="faq-answer hidden">
+                MediMenu AI runs live Tesseract.js browser OCR, TF-IDF cosine similarity and Levenshtein fuzzy food matching, explainable personalized ranking, K-Nearest Neighbours (KNN) alternatives, meal optimization, and jsPDF report exports directly in your browser with zero paid APIs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Professional Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand-lockup" style="margin-bottom:14px;">
+              <img src="assets/logo.svg" alt="MediMenu AI">
+              <div class="brand-text">
+                <span class="brand-name">MediMenu AI</span>
+                <span class="brand-tagline">Scan Smart. Eat Better. Live Healthier.</span>
+              </div>
+            </div>
+            <p style="margin:0;color:#CBD7E1;font-size:0.9rem;max-width:420px;">
+              AI-Powered Restaurant Menu Analysis, Personalized Food Ranking and Health Management System for Diabetic and Cardiac Patients.
+            </p>
+          </div>
+
+          <div>
+            <strong style="color:#fff;">Platform</strong>
+            <ul class="footer-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><button type="button" data-action="get-started">Create Health Profile</button></li>
+              <li><button type="button" data-action="try-demo">Launch Demo Mode</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <strong style="color:#fff;">Privacy &amp; Medical Notice</strong>
+            <p style="margin:12px 0 0;color:#CBD7E1;font-size:0.86rem;line-height:1.6;">
+              Educational university AI project. Runs 100% locally in your browser with zero paid APIs and zero server-side PHI storage. Always verify ingredients with restaurant staff.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>MediMenu AI &bull; University Artificial Intelligence Semester Project</span>
+          <span>Informational Use Only &mdash; Not Medical Advice</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 2: PATIENT PROFILE CREATION / EDITING
+       ===================================================================== -->
+  <div id="view-onboarding" class="hidden"></div>
+
+  <!-- =====================================================================
+       PAGES 3-7+: MAIN APPLICATION WORKSPACE SHELL
+       ===================================================================== -->
+  <div id="view-app" class="hidden"></div>
+
+  <!-- Modal & Toast Portals -->
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/hero3d.js?v=15"></script>
+  <script>
+    if (location.protocol !== 'file:') {
+      const app = document.createElement('script');
+      app.type = 'module';
+      app.src = 'js/app.js?v=15';
+      document.body.appendChild(app);
+    }
+  </script>
+</body>
+</html>

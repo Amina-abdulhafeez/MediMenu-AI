@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <defs>
+    <linearGradient id="bg-clean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F8F6"/>
+      <stop offset="100%" stop-color="#E4EEEA"/>
+    </linearGradient>
+    <linearGradient id="ch-breast" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1BB79"/>
+      <stop offset="100%" stop-color="#CC803A"/>
+    </linearGradient>
+    <filter id="sh-plate" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#102A43" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="420" fill="url(#bg-clean)"/>
+  <g filter="url(#sh-plate)">
+    <circle cx="280" cy="210" r="168" fill="#FFFFFF"/>
+    <circle cx="280" cy="210" r="138" fill="#FAFDFC" stroke="#E5EDE9" stroke-width="2"/>
+  </g>
+
+  <!-- Mixed Greens Bed -->
+  <g fill="#2C8250">
+    <ellipse cx="215" cy="175" rx="40" ry="22" transform="rotate(-24 215 175)"/>
+    <ellipse cx="265" cy="145" rx="38" ry="22" transform="rotate(16 265 145)"/>
+    <ellipse cx="195" cy="222" rx="38" ry="22" transform="rotate(30 195 222)"/>
+  </g>
+
+  <!-- Sautéed Green Beans -->
+  <g stroke="#459E59" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M225 268 Q275 256 335 282"/>
+    <path d="M210 284 Q270 272 330 298"/>
+    <path d="M240 254 Q295 246 355 268"/>
+  </g>
+
+  <!-- Zucchini Slices -->
+  <g transform="translate(338,162)">
+    <circle cx="0" cy="0" r="22" fill="#327A43"/><circle cx="0" cy="0" r="17" fill="#D4E8B4"/>
+    <circle cx="32" cy="24" r="22" fill="#327A43"/><circle cx="32" cy="24" r="17" fill="#D4E8B4"/>
+    <circle cx="14" cy="48" r="20" fill="#327A43"/><circle cx="14" cy="48" r="15" fill="#D4E8B4"/>
+  </g>
+
+  <!-- Herb Grilled Chicken Breast -->
+  <g transform="translate(245,205) rotate(-14)">
+    <path d="M-76 -26 C-82 -48, -28 -54, 24 -44 C72 -34, 86 -6, 74 22 C60 48, -10 52, -54 36 C-76 28, -74 0, -76 -26 Z" fill="url(#ch-breast)"/>
+    <line x1="-55" y1="-22" x2="55" y2="-22" stroke="#7A3F13" stroke-width="4.5" stroke-linecap="round" opacity="0.48"/>
+    <line x1="-60" y1="-2" x2="60" y2="-2" stroke="#7A3F13" stroke-width="4.5" stroke-linecap="round" opacity="0.48"/>
+    <line x1="-50" y1="18" x2="50" y2="18" stroke="#7A3F13" stroke-width="4.5" stroke-linecap="round" opacity="0.48"/>
+    <!-- Rosemary / Thyme flecks -->
+    <g fill="#23693D">
+      <ellipse cx="-24" cy="-12" rx="8" ry="3.5" transform="rotate(28 -24 -12)"/>
+      <ellipse cx="14" cy="8" rx="8" ry="3.5" transform="rotate(-18 14 8)"/>
+      <ellipse cx="-4" cy="-2" rx="6" ry="3" transform="rotate(10 -4 -2)"/>
+    </g>
+  </g>
+
+  <!-- Lemon Wedge -->
+  <g transform="translate(362,258) rotate(35)">
+    <path d="M-24 0 A24 24 0 0 1 24 0 Z" fill="#F4C430"/>
+    <path d="M-19 -2 A19 19 0 0 1 19 -2 Z" fill="#FFE885"/>
+  </g>
+</svg>

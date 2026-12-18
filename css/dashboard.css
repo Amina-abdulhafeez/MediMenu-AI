@@ -1,0 +1,1403 @@
+/* ==========================================================================
+   MediMenu AI — App Shell, Dashboard & Workspace Views (css/dashboard.css)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg-page);
+}
+
+/* Desktop Floating Top Navigation Bar (>= 960px) */
+.floating-top-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  padding: 14px 24px 8px;
+  pointer-events: none;
+}
+.floating-top-nav {
+  pointer-events: auto;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(121, 76, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(11, 16, 38, 0.08);
+}
+.floating-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+.floating-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+.floating-nav-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.floating-nav-link.active {
+  background: linear-gradient(135deg, var(--violet) 0%, #5224D6 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(121, 76, 255, 0.28);
+}
+.floating-nav-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--mint);
+  color: #06281C;
+}
+.floating-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Main Content Area */
+.app-main {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Workspace Contextual Sub-Navigation Pills */
+.workspace-subnav {
+  max-width: 1280px;
+  width: 100%;
+  margin: 10px auto 0;
+  padding: 0 28px;
+}
+.workspace-subnav-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+.subnav-pill:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.subnav-pill.active {
+  background: linear-gradient(135deg, #794CFF, #562EC9);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(121, 76, 255, 0.24);
+}
+.panel-head h2, .panel-head h3 {
+  color: var(--text-primary);
+}
+.subnav-count {
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--violet);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--cyan) 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-pill-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Workspace Body */
+.app-content {
+  padding: 22px 28px 72px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Demo Mode Banner */
+.demo-banner {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Serene Home Dashboard */
+.dash-serene-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.dash-top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.dash-date-eyebrow {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.dash-greeting-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.dash-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Signature Illuminated Home Hero Card */
+.dash-hero-card {
+  position: relative;
+  background: radial-gradient(circle at 82% 24%, rgba(32, 217, 245, 0.24), transparent 44%),
+              linear-gradient(135deg, #0B1026 0%, #26195C 52%, #5224D6 100%);
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: 38px 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 26px 56px rgba(11, 16, 38, 0.22);
+  overflow: hidden;
+}
+.dash-hero-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.dash-hero-card p {
+  margin: 0 0 24px;
+  color: #DCE3FF;
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.dash-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-hero-white {
+  background: #FFFFFF;
+  color: #0B1026;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+.btn-hero-white:hover {
+  background: var(--mint);
+  color: #06281C;
+}
+.btn-hero-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+}
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.dash-hero-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.dash-hero-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 230, 161, 0.34), rgba(32, 217, 245, 0.12), transparent 72%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+.dash-hero-plate-img {
+  position: relative;
+  z-index: 2;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
+}
+.dash-hero-mini-chip {
+  position: relative;
+  z-index: 3;
+  margin-top: -16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 38, 0.86);
+  border: 1px solid rgba(56, 230, 161, 0.45);
+  color: #F8F9FF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-compact-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.dash-overview-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.dash-kpi-compact {
+  text-align: left;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 3px solid var(--violet);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.dash-kpi-compact:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.dash-kpi-compact.accent-cyan { border-top-color: var(--cyan); }
+.dash-kpi-compact.accent-mint { border-top-color: var(--mint); }
+.dash-kpi-compact.accent-coral { border-top-color: var(--coral); }
+.dash-kpi-compact.accent-orange { border-top-color: var(--orange); }
+.dash-kpi-compact.accent-violet { border-top-color: var(--violet); }
+.kpi-compact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.kpi-compact-value {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+.kpi-compact-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.dash-recent-panel {
+  padding: 24px;
+}
+.dash-recent-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.recent-row-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  text-align: left;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+.recent-row-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--violet);
+}
+.recent-row-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--soft-mint);
+  color: var(--violet-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.recent-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.recent-row-text strong {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-row-text span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.recent-row-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.modal-dialog-xl {
+  max-width: 980px;
+  width: 100%;
+}
+
+/* Nutrition KPI Grid */
+.kpi-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  padding: 18px 16px;
+  border-radius: var(--radius-lg);
+}
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 6px 0 4px;
+  color: var(--text-primary);
+}
+.kpi-target {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Dashboard Bento Grid */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.dash-panel {
+  padding: 24px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.panel-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+}
+.empty-state-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  background: var(--soft-mint);
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-state h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+.empty-state p {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* Quick Actions Grid */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.quick-action-btn {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+.quick-action-btn:hover {
+  border-color: var(--emerald);
+  background: var(--mint-tint);
+}
+
+/* ==========================================================================
+   AI Menu Scanner Workspace
+   ========================================================================== */
+.scanner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 36px 24px;
+  text-align: center;
+  background: var(--bg-page);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.dropzone.drag-over {
+  border-color: var(--emerald);
+  background: var(--mint-tint);
+}
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--soft-mint);
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+.scanner-preview-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  background: #0F172A;
+  border: 1px solid var(--border);
+}
+.camera-video {
+  width: 100%;
+  max-height: 300px;
+  border-radius: var(--radius-lg);
+  background: #0F172A;
+}
+.manual-dish-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 10px;
+}
+.manual-dish-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Food Analysis Cards & Portion Calculator
+   ========================================================================== */
+.dish-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.dish-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dish-card-media {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+.dish-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dish-rank-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 42, 67, 0.86);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.dish-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dish-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dish-price {
+  font-weight: 800;
+  color: var(--emerald-dark);
+  white-space: nowrap;
+}
+.dish-macros-mini {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.macro-pill {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 0.74rem;
+}
+.macro-pill strong {
+  display: block;
+  font-size: 0.86rem;
+}
+.dish-remarks-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.dish-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Circular SVG Nutrition Chart */
+.donut-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Diet Planner
+   ========================================================================== */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.day-tab {
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+.day-tab.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+.meal-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.meal-slot-card {
+  padding: 20px;
+}
+
+/* ==========================================================================
+   Health Tracker & Reminders
+   ========================================================================== */
+.health-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.health-metric-card {
+  padding: 22px;
+}
+.health-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Modal & Waiter Card
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 26, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-dialog,
+.modal-sheet {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.waiter-card-bilingual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.waiter-card-panel {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--emerald);
+  background: var(--mint-tint);
+}
+.urdu-rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.9;
+}
+
+/* Mobile Bottom Navigation */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Phase 2 Components: Filters, OCR Progress, Portion Calculator, Comparison, KNN
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+.filter-pill:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+.filter-pill.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+.portion-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.portion-btn {
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.portion-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+.ocr-progress-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.ocr-progress-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.ocr-progress-fill {
+  height: 100%;
+  background: var(--emerald);
+  transition: width 150ms linear;
+}
+.nutrient-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.nutrient-row-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.knn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.match-item-card {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  margin-bottom: 10px;
+}
+.match-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.dish-clickable-title {
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+.dish-clickable-title:hover {
+  color: var(--emerald);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Phase 3 Components: Segmented Controls, Family Dining, Budget, Sugar, Label Scanner, Diary, Health Companion & Analytics
+   ========================================================================== */
+.segmented-control {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all var(--transition-fast);
+}
+.seg-btn.active {
+  background: var(--emerald);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+.companion-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.tab-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+.sugar-insights-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--amber);
+  background: #FFFDF5;
+}
+.sugar-insights-card.safe-natural {
+  border-color: var(--emerald);
+  background: var(--mint-tint);
+}
+.budget-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.family-member-card {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.ring-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.ring-card {
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.circular-ring {
+  width: 78px;
+  height: 78px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.circular-ring svg {
+  transform: rotate(-90deg);
+}
+.circular-ring-val {
+  position: absolute;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.timer-display {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--emerald-dark);
+  font-variant-numeric: tabular-nums;
+}
+.emergency-box {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--coral);
+  background: #FFF5F5;
+  color: #7F1D1D;
+}
+.analytics-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.chart-box {
+  height: 250px;
+  position: relative;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Phase 4: AI Health Companion Hero, Persistent Countdown & Meal Response
+   ========================================================================== */
+.ai-companion-section {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--emerald);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-companion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.companion-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.companion-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.companion-kpi {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.countdown-widget-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--emerald);
+  background: var(--mint-tint);
+  margin-top: 14px;
+}
+.countdown-widget-card.is-due {
+  border-color: var(--amber);
+  background: #FFFBEB;
+}
+.countdown-svg-wrap {
+  width: 84px;
+  height: 84px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.countdown-svg-wrap svg {
+  transform: rotate(-90deg);
+}
+.countdown-svg-label {
+  position: absolute;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  font-variant-numeric: tabular-nums;
+}
+.bp-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--mint-tint);
+  border: 1px solid var(--emerald);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--emerald-dark);
+}
+.post-meal-result-card {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--emerald);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.step-pills-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.step-pill {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.step-pill.active {
+  background: var(--soft-mint);
+  border-color: var(--emerald);
+  color: var(--emerald-dark);
+}
+.step-pill.done {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+@media (max-width: 1080px) {
+  .companion-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .companion-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Phase 5: "WHAT SHOULD I DO NOW?" Actionable Assistant & AI Learning
+   ========================================================================== */
+.whatnow-section {
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1.5px solid var(--emerald);
+}
+.whatnow-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.whatnow-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.whatnow-action-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.whatnow-action-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--emerald);
+  box-shadow: var(--shadow-sm);
+}
+.whatnow-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--soft-mint);
+  color: var(--emerald-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.whatnow-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.whatnow-section,
+.whatnow-lower-grid > *,
+.whatnow-cards-grid > *,
+.chart-box {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.chart-box canvas {
+  max-width: 100% !important;
+}
+@media (max-width: 1120px) {
+  .whatnow-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .whatnow-cards-grid,
+  .whatnow-lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .whatnow-section,
+  .dash-panel,
+  .countdown-widget-card {
+    padding: 14px;
+  }
+}
+
+/* ==========================================================================
+   Stage C & D — Futuristic Scanner, Spotlight, Rings, Sugar Cubes, My Health Stage
+   ========================================================================== */
+.top-pick-spotlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #0B1026 0%, #26195C 60%, #4E27B8 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+.spotlight-score-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(56, 230, 161, 0.4);
+  flex-shrink: 0;
+}
+
+.macro-rings-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.macro-ring-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sugar-cubes-visual-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+}
+.sugar-cubes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.health-signature-stage {
+  position: relative;
+  border-radius: 26px;
+  padding: 28px;
+  margin-bottom: 22px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 88, 126, 0.14), transparent 52%),
+              radial-gradient(circle at 80% 70%, rgba(121, 76, 255, 0.16), transparent 52%),
+              linear-gradient(135deg, #0B1026 0%, #151E46 65%, #1D2558 100%);
+  color: #F8F9FF;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(11, 16, 38, 0.24);
+}
+.health-signature-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 26px;
+  align-items: center;
+}
+.health-visual-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+}
+.health-illustrative-note {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(248, 249, 255, 0.74);
+  letter-spacing: 0.02em;
+}
+.health-metric-glass {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.health-metric-glass span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(248, 249, 255, 0.72);
+}
+.health-metric-glass strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .health-signature-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-pick-spotlight {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .macro-rings-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .macro-rings-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

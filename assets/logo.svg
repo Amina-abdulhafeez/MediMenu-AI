@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="MediMenu AI Logo">
+  <defs>
+    <linearGradient id="mm-violet-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#794CFF"/>
+      <stop offset="100%" stop-color="#4A1FD1"/>
+    </linearGradient>
+    <linearGradient id="mm-cyan-mint" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20D9F5"/>
+      <stop offset="100%" stop-color="#38E6A1"/>
+    </linearGradient>
+  </defs>
+  <!-- Sculptural Plate Outer Base -->
+  <circle cx="32" cy="32" r="29.5" fill="url(#mm-violet-grad)"/>
+  <circle cx="32" cy="32" r="24" stroke="#F8F9FF" stroke-width="1.6" stroke-opacity="0.35"/>
+  <!-- Outer AI Scan Corner Brackets -->
+  <path d="M18 14H14V18M46 14H50V18M18 50H14V46M46 50H50V46" stroke="#20D9F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle Plate Inner Surface -->
+  <circle cx="32" cy="32" r="17.5" fill="#0B1026" fill-opacity="0.28"/>
+  <!-- Geometric Heart & Leaf Fusion -->
+  <path d="M32 43.8C32 43.8 20.8 36.6 20.8 28.4C20.8 24.4 23.8 21.8 27.3 21.8C29.5 21.8 31.1 22.9 32 24.4C32.9 22.9 34.5 21.8 36.7 21.8C40.2 21.8 43.2 24.4 43.2 28.4C43.2 36.6 32 43.8 32 43.8Z" fill="#F8F9FF"/>
+  <!-- Intelligent Pulse & Nutrition Leaf Stroke -->
+  <path d="M23.5 31.5H27.8L30 26.8L33 35.8L35.4 31.5H40.5" stroke="url(#mm-cyan-mint)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37.5 18.2C37.5 18.2 41.2 18.4 42.6 22.2C38.6 22.8 37.5 18.2 37.5 18.2Z" fill="#38E6A1"/>
+</svg>

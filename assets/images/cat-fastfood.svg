@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <linearGradient id="bgFF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" rx="24" fill="url(#bgFF)"/>
+  <circle cx="280" cy="215" r="138" fill="#FFFFFF" stroke="#FED7AA" stroke-width="4"/>
+  <!-- Burger / Wrap silhouette -->
+  <path d="M185 190 C185 142 375 142 375 190 Z" fill="#D97706"/>
+  <ellipse cx="235" cy="166" rx="6" ry="3" fill="#FEF3C7" transform="rotate(-15 235 166)"/>
+  <ellipse cx="280" cy="160" rx="6" ry="3" fill="#FEF3C7"/>
+  <ellipse cx="322" cy="168" rx="6" ry="3" fill="#FEF3C7" transform="rotate(15 322 168)"/>
+  <rect x="175" y="192" width="210" height="14" rx="7" fill="#16A34A"/>
+  <rect x="180" y="206" width="200" height="10" rx="5" fill="#DC2626"/>
+  <rect x="176" y="216" width="208" height="24" rx="10" fill="#78350F"/>
+  <path d="M185 242 H375 V258 C375 272 185 272 185 258 Z" fill="#D97706"/>
+  <rect x="30" y="26" width="136" height="32" rx="16" fill="#9A3412" opacity="0.12"/>
+  <text x="98" y="47" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#9A3412" text-anchor="middle">FAST FOOD</text>
+</svg>

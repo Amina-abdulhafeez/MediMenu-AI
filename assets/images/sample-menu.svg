@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1240" width="960" height="1240">
+  <rect width="960" height="1240" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="904" height="1184" rx="16" fill="#FFFFFF" stroke="#102A43" stroke-width="3"/>
+
+  <!-- Restaurant Header (should be ignored by parser) -->
+  <text x="480" y="88" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#102A43" text-anchor="middle">LAHORE DARBAR RESTAURANT</text>
+  <text x="480" y="122" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#526575" text-anchor="middle">MM Alam Road, Gulberg III, Lahore | Tel: 042-35751122 | Open 12 PM - 12 AM</text>
+  <text x="480" y="152" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#087F68" text-anchor="middle">FAMILY DINING HALL - FRESHLY PREPARED TO ORDER - ALL PRICES IN PKR</text>
+  <line x1="60" y1="176" x2="900" y2="176" stroke="#102A43" stroke-width="2"/>
+
+  <!-- Category 1 -->
+  <text x="64" y="220" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#055B4A">PAKISTANI SPECIALTIES</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#111827">
+    <text x="64" y="264">Chicken Biryani ............................ Rs. 680</text>
+    <text x="64" y="308">Chicken Karahi Full ........................ PKR 1,850</text>
+    <text x="64" y="352">Chicken Tikka Leg .......................... 450/-</text>
+    <text x="64" y="396">Beef Nihari ................................ Rs 1,150</text>
+    <text x="64" y="440">Daal Chana ................................. 380</text>
+    <text x="64" y="484">Whole Wheat Roti ........................... Rs. 60</text>
+    <text x="64" y="528">Garlic Naan ................................ 150/-</text>
+    <text x="64" y="572">Seekh Kebab Plate .......................... PKR 780</text>
+  </g>
+
+  <!-- Category 2 -->
+  <text x="64" y="632" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#055B4A">FAST FOOD &amp; GRILL</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#111827">
+    <text x="64" y="676">Zinger Burger .............................. Rs. 690</text>
+    <text x="64" y="720">Grilled Chicken Burger ..................... PKR 790</text>
+    <text x="64" y="764">Chicken Shawarma ........................... 420/-</text>
+    <text x="64" y="808">French Fries ............................... 350</text>
+    <text x="64" y="852">Grilled Fish Fillet ........................ Rs 1,450</text>
+  </g>
+
+  <!-- Category 3 -->
+  <text x="64" y="912" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#055B4A">BEVERAGES &amp; DESSERTS</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#111827">
+    <text x="64" y="956">Regular Cola ............................... Rs. 160</text>
+    <text x="64" y="1000">Diet Cola .................................. 160/-</text>
+    <text x="64" y="1044">Salted Lassi ............................... PKR 280</text>
+    <text x="64" y="1088">Green Tea Kahwa ............................ 140</text>
+    <text x="64" y="1132">Gulab Jamun ................................ Rs 320</text>
+  </g>
+
+  <text x="480" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#526575" text-anchor="middle">16% GST Applicable | Delivery Hotline: 0300-1234567 | Thank you for dining with us!</text>
+</svg>

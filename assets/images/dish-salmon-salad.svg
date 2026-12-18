@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <defs>
+    <linearGradient id="bg-sal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF6F3"/>
+      <stop offset="100%" stop-color="#D9EAE3"/>
+    </linearGradient>
+    <linearGradient id="sal-fillet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9576"/>
+      <stop offset="100%" stop-color="#DF5B3D"/>
+    </linearGradient>
+    <filter id="sh-sal" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#102A43" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="420" fill="url(#bg-sal)"/>
+  <g filter="url(#sh-sal)">
+    <circle cx="280" cy="210" r="168" fill="#FFFFFF"/>
+    <circle cx="280" cy="210" r="142" fill="#F9FCFB" stroke="#E2ECE7" stroke-width="2"/>
+  </g>
+
+  <!-- Baby Spinach Bed -->
+  <g fill="#267346">
+    <ellipse cx="220" cy="180" rx="52" ry="30" transform="rotate(-22 220 180)"/>
+    <ellipse cx="325" cy="175" rx="50" ry="28" transform="rotate(24 325 175)" fill="#2F8A55"/>
+    <ellipse cx="235" cy="255" rx="52" ry="30" transform="rotate(18 235 255)" fill="#2B7F4D"/>
+    <ellipse cx="330" cy="245" rx="50" ry="28" transform="rotate(-18 330 245)" fill="#1E623B"/>
+  </g>
+
+  <!-- Cucumber Ribbons & Avocado -->
+  <g transform="translate(215,248)">
+    <circle cx="0" cy="0" r="18" fill="#3B8D44"/><circle cx="0" cy="0" r="14" fill="#C4E9AA"/>
+    <circle cx="30" cy="18" r="18" fill="#3B8D44"/><circle cx="30" cy="18" r="14" fill="#C4E9AA"/>
+    <path d="M90 -10 C96 -36, 126 -42, 140 -22 C126 -6, 118 10, 114 24 C100 18, 90 6, 90 -10 Z" fill="#9FD15D" stroke="#4D7E2B" stroke-width="3"/>
+  </g>
+
+  <!-- Cherry Tomatoes -->
+  <circle cx="195" cy="182" r="13" fill="#E64A3B"/>
+  <circle cx="355" cy="195" r="13" fill="#D93B2C"/>
+  <circle cx="290" cy="278" r="13" fill="#EF5849"/>
+
+  <!-- Grilled Wild Salmon Fillet -->
+  <g transform="translate(280,192) rotate(-8)">
+    <rect x="-66" y="-34" width="132" height="68" rx="18" fill="url(#sal-fillet)"/>
+    <path d="M-46 -28 Q-32 0 -46 28 M-18 -30 Q-4 0 -18 30 M10 -30 Q24 0 10 30 M38 -28 Q50 0 38 28" stroke="#FFD6C9" stroke-width="3" fill="none" opacity="0.65"/>
+    <line x1="-54" y1="-12" x2="54" y2="-12" stroke="#8C2914" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+    <line x1="-54" y1="12" x2="54" y2="12" stroke="#8C2914" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

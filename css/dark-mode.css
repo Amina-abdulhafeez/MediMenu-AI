@@ -1,0 +1,310 @@
+/* ==========================================================================
+   MediMenu AI — Accessible Dark Mode Theme (css/dark-mode.css)
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --bg-page: #0B1026;
+  --bg-surface: rgba(18, 25, 56, 0.90);
+  --bg-elevated: #172047;
+  --bg-subtle: #1A2452;
+
+  --text-primary: #F8F9FF;
+  --text-secondary: #BCC5EB;
+  --text-muted: #8C98C7;
+
+  --border: #263166;
+  --border-strong: #374587;
+
+  --soft-mint: #241C54;
+  --mint-tint: #1B1740;
+  --mint-pill-bg: #0D382B;
+  --emerald-soft-text: #56F2B4;
+
+  --amber-soft: #3D2110;
+  --amber-text: #FDBA74;
+
+  --coral-soft: #3F1624;
+  --coral-text: #FDA4AF;
+
+  --info-soft: #0F2D45;
+
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 54px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .modal-dialog,
+[data-theme="dark"] .modal-sheet {
+  background: #131B3A;
+}
+
+[data-theme="dark"] .hero-callout-tag,
+[data-theme="dark"] .hero-3d-callout,
+[data-theme="dark"] .hero-cinema-controls {
+  background: rgba(18, 25, 56, 0.90);
+  border-color: rgba(121, 76, 255, 0.42);
+}
+
+[data-theme="dark"] .hero-3d-stage {
+  background: radial-gradient(circle at 52% 45%, rgba(28, 36, 78, 0.92) 0%, rgba(14, 20, 48, 0.96) 65%, rgba(11, 16, 38, 1) 100%);
+  border-color: rgba(121, 76, 255, 0.32);
+}
+
+[data-theme="dark"] .hero-scene-pill {
+  color: #C4B5FD;
+}
+
+[data-theme="dark"] .story-stage-viewport {
+  background: linear-gradient(145deg, #121938 0%, #1C1644 100%);
+  border-color: rgba(121, 76, 255, 0.34);
+}
+
+[data-theme="dark"] .workflow-visual-pill {
+  background: rgba(11, 16, 38, 0.65);
+}
+
+[data-theme="dark"] .landing-nav,
+[data-theme="dark"] .floating-top-nav,
+[data-theme="dark"] .mobile-bottom-nav,
+[data-theme="dark"] .app-header {
+  background: rgba(14, 20, 48, 0.94);
+  border-color: rgba(121, 76, 255, 0.32);
+}
+[data-theme="dark"] .card,
+[data-theme="dark"] .dash-kpi-compact,
+[data-theme="dark"] .dash-recent-panel,
+[data-theme="dark"] .workspace-subnav-pills {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .recent-row-item,
+[data-theme="dark"] .dash-sky-pill {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .dash-greeting-title,
+[data-theme="dark"] .section-compact-title,
+[data-theme="dark"] .brand-name,
+[data-theme="dark"] .kpi-compact-value {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .btn-icon {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: #F8F9FF;
+}
+[data-theme="dark"] .btn-icon:hover {
+  background: var(--soft-mint);
+  border-color: var(--violet);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .floating-nav-link:hover,
+[data-theme="dark"] .subnav-pill:hover {
+  background: rgba(121, 76, 255, 0.16);
+}
+[data-theme="dark"] .subnav-pill.active,
+[data-theme="dark"] .mobile-nav-btn.active {
+  color: #D9CCFF;
+  background: rgba(121, 76, 255, 0.28);
+}
+[data-theme="dark"] .recent-row-icon {
+  background: rgba(121, 76, 255, 0.24);
+  color: #D9CCFF;
+}
+
+[data-theme="dark"] .profile-pill,
+[data-theme="dark"] .profile-pill-text {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .profile-pill-text {
+  background: transparent;
+  border-color: transparent;
+}
+
+[data-theme="dark"] .hero-floating-card {
+  background: rgba(18, 33, 40, 0.95);
+}
+
+[data-theme="dark"] .panel-problem {
+  background: #281619;
+  border-color: #54282D;
+}
+
+[data-theme="dark"] .panel-solution {
+  background: #0F2B25;
+  border-color: #1D5549;
+}
+
+[data-theme="dark"] .medical-disclaimer,
+[data-theme="dark"] .demo-banner {
+  background: #2D230E;
+  border-color: #6B4D14;
+  color: #FDE68A;
+}
+
+[data-theme="dark"] .btn-soft {
+  background: #164E42;
+  color: #D1FAE5;
+  border-color: #1F6B5B;
+}
+
+[data-theme="dark"] .btn-soft:hover {
+  background: #1E6354;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .sidebar-link.active,
+[data-theme="dark"] .badge-mint {
+  color: #86EFAC;
+}
+
+[data-theme="dark"] .day-tab {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .day-tab.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .selectable-card {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .waiter-card-panel {
+  background: #0E2E28;
+  border-color: var(--emerald);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .dish-price {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .filter-pill,
+[data-theme="dark"] .portion-btn,
+[data-theme="dark"] .match-item-card,
+[data-theme="dark"] .tab-btn,
+[data-theme="dark"] .family-member-card {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .filter-pill.active,
+[data-theme="dark"] .portion-btn.active,
+[data-theme="dark"] .tab-btn.active,
+[data-theme="dark"] .seg-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .sugar-insights-card {
+  background: #2A200D;
+  border-color: #B45309;
+  color: var(--text-primary);
+}
+[data-theme="dark"] .sugar-insights-card.safe-natural {
+  background: #0F2B25;
+  border-color: var(--emerald);
+}
+[data-theme="dark"] .emergency-box {
+  background: #361719;
+  border-color: var(--coral);
+  color: #FECACA;
+}
+[data-theme="dark"] .timer-display {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .hero-eyebrow {
+  background: #123D34;
+  color: #A7F3D0;
+  border: 1px solid #34D399;
+}
+
+[data-theme="dark"] .hero-floating-note {
+  background: #0F352D;
+  color: #A7F3D0;
+  border: 1px solid #1E6354;
+}
+
+[data-theme="dark"] .section-kicker {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .badge-info {
+  background: #103247;
+  color: #7DD3FC;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: var(--mint-tint);
+  border-color: var(--emerald);
+  color: #A7F3D0;
+}
+
+[data-theme="dark"] .ai-companion-section,
+[data-theme="dark"] .post-meal-result-card {
+  background: var(--bg-surface);
+  border-color: #1F6B5B;
+}
+
+[data-theme="dark"] .companion-kpi {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .countdown-widget-card {
+  background: #0F2B25;
+  border-color: #2EB898;
+}
+
+[data-theme="dark"] .countdown-widget-card.is-due {
+  background: #2D230E;
+  border-color: var(--amber);
+}
+
+[data-theme="dark"] .countdown-svg-label,
+[data-theme="dark"] .bp-timer-pill,
+[data-theme="dark"] .step-pill.active {
+  color: #86EFAC;
+}
+
+[data-theme="dark"] .bp-timer-pill {
+  background: #123D34;
+  border-color: #2EB898;
+}
+
+[data-theme="dark"] .step-pill.active {
+  background: #123D34;
+  border-color: #2EB898;
+}
+
+[data-theme="dark"] .whatnow-section {
+  border-color: #2EB898;
+}
+
+[data-theme="dark"] .whatnow-action-card {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .whatnow-card-icon {
+  background: #123D34;
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #172B34 25%, #203A45 50%, #172B34 75%);
+  background-size: 200% 100%;
+}

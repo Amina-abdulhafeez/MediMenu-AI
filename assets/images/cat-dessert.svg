@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <linearGradient id="bgDS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" rx="24" fill="url(#bgDS)"/>
+  <circle cx="280" cy="225" r="132" fill="#FFFFFF" stroke="#F9A8D4" stroke-width="4"/>
+  <ellipse cx="280" cy="255" rx="95" ry="26" fill="#FBCFE8"/>
+  <circle cx="255" cy="225" r="30" fill="#B45309"/>
+  <circle cx="305" cy="225" r="30" fill="#92400E"/>
+  <circle cx="280" cy="195" r="28" fill="#D97706"/>
+  <circle cx="280" cy="168" r="7" fill="#059669"/>
+  <rect x="30" y="26" width="128" height="32" rx="16" fill="#BE185D" opacity="0.12"/>
+  <text x="94" y="47" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#9D174D" text-anchor="middle">DESSERTS</text>
+</svg>

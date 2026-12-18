@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <defs>
+    <linearGradient id="bg-linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDF5F2"/>
+      <stop offset="100%" stop-color="#DCEBE5"/>
+    </linearGradient>
+    <radialGradient id="bowl-rim" cx="50%" cy="46%" r="52%">
+      <stop offset="65%" stop-color="#FFFFFF"/>
+      <stop offset="92%" stop-color="#F1F5F3"/>
+      <stop offset="100%" stop-color="#D7E3DE"/>
+    </radialGradient>
+    <radialGradient id="bowl-well" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#FAFDFC"/>
+      <stop offset="100%" stop-color="#E7EFEA"/>
+    </radialGradient>
+    <linearGradient id="salmon-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F98B6B"/>
+      <stop offset="60%" stop-color="#EA6A4A"/>
+      <stop offset="100%" stop-color="#D65235"/>
+    </linearGradient>
+    <linearGradient id="avocado-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BCE36F"/>
+      <stop offset="100%" stop-color="#79B443"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#102A43" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="420" fill="url(#bg-linen)"/>
+  <!-- Subtle tabletop napkin accent -->
+  <path d="M-20 310 L185 420 L-20 420 Z" fill="#CFE5DC" opacity="0.55"/>
+  <circle cx="495" cy="70" r="90" fill="#FFFFFF" opacity="0.35"/>
+
+  <!-- Ceramic Bowl -->
+  <g filter="url(#soft-shadow)">
+    <circle cx="280" cy="212" r="168" fill="url(#bowl-rim)"/>
+    <circle cx="280" cy="212" r="144" fill="url(#bowl-well)" stroke="#E3ECE7" stroke-width="2"/>
+  </g>
+
+  <!-- Baby Spinach Base -->
+  <g fill="#2E7D4F">
+    <ellipse cx="205" cy="185" rx="44" ry="26" transform="rotate(-25 205 185)" fill="#1F6A41"/>
+    <ellipse cx="238" cy="145" rx="40" ry="24" transform="rotate(14 238 145)" fill="#2D8051"/>
+    <ellipse cx="185" cy="228" rx="42" ry="24" transform="rotate(-55 185 228)" fill="#37935E"/>
+    <ellipse cx="235" cy="272" rx="44" ry="25" transform="rotate(20 235 272)" fill="#267347"/>
+    <ellipse cx="325" cy="142" rx="38" ry="22" transform="rotate(-12 325 142)" fill="#348D59"/>
+  </g>
+
+  <!-- Quinoa Grain Cluster -->
+  <g transform="translate(275,260)">
+    <ellipse cx="0" cy="0" rx="64" ry="44" fill="#EFE0C2"/>
+    <g fill="#D7BD8E">
+      <circle cx="-26" cy="-12" r="4"/><circle cx="-10" cy="-18" r="3.5"/><circle cx="8" cy="-14" r="4"/>
+      <circle cx="24" cy="-8" r="3.5"/><circle cx="-32" cy="4" r="3.5"/><circle cx="-14" cy="2" r="4"/>
+      <circle cx="4" cy="6" r="3.5"/><circle cx="22" cy="10" r="4"/><circle cx="-8" cy="18" r="3.5"/>
+      <circle cx="12" cy="20" r="3.5"/><circle cx="-22" cy="15" r="3"/>
+    </g>
+    <g fill="#B4824E" opacity="0.7">
+      <circle cx="-18" cy="-5" r="2.5"/><circle cx="15" cy="-2" r="2.5"/><circle cx="-2" cy="12" r="2.5"/>
+      <circle cx="30" cy="2" r="2.5"/><circle cx="-35" cy="-4" r="2"/>
+    </g>
+  </g>
+
+  <!-- Roasted Chickpeas -->
+  <g fill="#D99B43" stroke="#BA7D28" stroke-width="1">
+    <circle cx="215" cy="252" r="10"/><circle cx="232" cy="268" r="9.5"/><circle cx="204" cy="272" r="9"/>
+    <circle cx="224" cy="288" r="9.5"/><circle cx="246" cy="284" r="9"/><circle cx="195" cy="254" r="8.5"/>
+  </g>
+
+  <!-- Grilled Salmon Fillet -->
+  <g transform="translate(298,175) rotate(-14)">
+    <rect x="-56" y="-34" width="114" height="68" rx="18" fill="url(#salmon-grad)"/>
+    <!-- Salmon marbling & sear lines -->
+    <path d="M-42 -28 Q-30 0 -42 28" stroke="#FCD2C1" stroke-width="3" fill="none" opacity="0.6"/>
+    <path d="M-16 -30 Q-4 0 -16 30" stroke="#FCD2C1" stroke-width="3" fill="none" opacity="0.6"/>
+    <path d="M10 -30 Q22 0 10 30" stroke="#FCD2C1" stroke-width="3" fill="none" opacity="0.6"/>
+    <path d="M34 -28 Q44 0 34 28" stroke="#FCD2C1" stroke-width="3" fill="none" opacity="0.6"/>
+    <!-- Grill marks -->
+    <line x1="-45" y1="-16" x2="45" y2="-16" stroke="#8E2D19" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <line x1="-48" y1="2" x2="48" y2="2" stroke="#8E2D19" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+    <line x1="-42" y1="20" x2="42" y2="20" stroke="#8E2D19" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Avocado Slices -->
+  <g transform="translate(200,192)">
+    <path d="M-18 14 C-22 -18, 4 -34, 24 -22 C14 -6, 12 10, 14 24 C0 26, -14 22, -18 14 Z" fill="#3E6B24"/>
+    <path d="M-14 12 C-18 -14, 4 -29, 20 -19 C11 -5, 9 9, 11 21 C0 22, -10 19, -14 12 Z" fill="url(#avocado-grad)"/>
+    <path d="M4 22 C0 -10, 26 -26, 46 -14 C36 2, 34 18, 36 32 C22 34, 8 30, 4 22 Z" fill="#3E6B24"/>
+    <path d="M8 20 C4 -6, 26 -21, 42 -11 C33 3, 31 17, 33 29 C22 30, 12 27, 8 20 Z" fill="url(#avocado-grad)"/>
+  </g>
+
+  <!-- Cherry Tomatoes -->
+  <g>
+    <circle cx="348" cy="242" r="14" fill="#E64A3B"/>
+    <circle cx="344" cy="237" r="4" fill="#FF9E94" opacity="0.7"/>
+    <circle cx="372" cy="218" r="13" fill="#D93B2C"/>
+    <circle cx="368" cy="213" r="3.5" fill="#FF9E94" opacity="0.7"/>
+    <circle cx="332" cy="268" r="13" fill="#EF5849"/>
+    <circle cx="328" cy="263" r="3.5" fill="#FF9E94" opacity="0.7"/>
+  </g>
+
+  <!-- Cucumber Rounds -->
+  <g transform="translate(260,132)">
+    <circle cx="0" cy="0" r="16" fill="#3C8D40"/><circle cx="0" cy="0" r="13" fill="#BCE5A5"/>
+    <circle cx="24" cy="12" r="16" fill="#3C8D40"/><circle cx="24" cy="12" r="13" fill="#BCE5A5"/>
+  </g>
+
+  <!-- Fresh Lemon Wedge -->
+  <g transform="translate(362,162) rotate(28)">
+    <path d="M-26 0 A26 26 0 0 1 26 0 Z" fill="#F4C430"/>
+    <path d="M-22 0 A22 22 0 0 1 22 0 Z" fill="#FFF4B8"/>
+    <path d="M-18 -2 A18 18 0 0 1 18 -2 Z" fill="#FFE066"/>
+    <line x1="0" y1="0" x2="-12" y2="-13" stroke="#FFF9D6" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="-17" stroke="#FFF9D6" stroke-width="2"/>
+    <line x1="0" y1="0" x2="12" y2="-13" stroke="#FFF9D6" stroke-width="2"/>
+  </g>
+</svg>

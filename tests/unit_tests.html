@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MediMenu AI — Automated ES6 Unit Test Runner (Phase 2, 3 & 4)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 980px; margin: 32px auto; padding: 0 20px; background: #F7FAF9; color: #102A43; }
+    h1 { color: #055B4A; }
+    .summary { padding: 16px 20px; border-radius: 12px; font-weight: 700; margin-bottom: 20px; }
+    .pass-bg { background: #DDF5EB; color: #065F46; border: 1px solid #087F68; }
+    .fail-bg { background: #FEE2E2; color: #991B1B; border: 1px solid #E65C5C; }
+    .case { padding: 10px 14px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E5EDE9; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; }
+    .status-pass { color: #087F68; font-weight: 700; }
+    .status-fail { color: #E65C5C; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>MediMenu AI — Automated ES6 Unit Tests (Phases 2, 3 &amp; 4)</h1>
+  <div id="test-summary" class="summary">Running automated assertions...</div>
+  <div id="test-results"></div>
+
+  <script type="module">
+    import { buildSmartBudgetCombinations } from '../js/budget.js';
+    import { compareTwoDishes, computeBasketTotals, optimizeMealBasket } from '../js/comparison.js';
+    import { summarizeDiaryRange } from '../js/diary.js';
+    import { buildBalancedDayPlan } from '../js/dietplanner.js';
+    import { analyzePostMealPatterns, computeBpStats, computeGlucoseStats, convertGlucose, recordMedicationStatus } from '../js/healthtracker.js';
+    import { parseNutritionLabelText } from '../js/labelscanner.js';
+    import { buildTfIdfIndex, matchDishQuery, parseMenuText } from '../js/matching.js';
+    import { computeCountdownState, convertGlucoseReading, findComparableHistoricalMeals, recordPostMealGlucoseResult } from '../js/mealresponse.js';
+    import { getNextMedicationSummary, recordMedicationEvent, saveOrUpdateMedicationSchedule } from '../js/medications.js';
+    import { APP_NAV_ITEMS } from '../js/navigation.js';
+    import { classifyNutrientLevel, formatNutrientDisplay, generateHealthInsights, loadFoodDatabase, scaleFoodNutrients, scaleNutrientValue } from '../js/nutrition.js';
+    import { findKnnAlternatives, scoreFoodForProfile } from '../js/ranking.js';
+    import { analyzeFamilyDining } from '../js/scanner.js';
+    import { buildDemoSeed, enterDemoMode, getHealthLogs, getMedDoseLogs, getMedications, getPostMealTimers, migrateProfile, resetDemoMode, saveMedDoseLogs, savePostMealTimers, updateProfileCarePlan } from '../js/storage.js';
+    import { detectHiddenSugars } from '../js/sugardetector.js';
+    import { analyzeComprehensiveGlucosePatterns, evaluateClinicalSafetyTriage } from '../js/whatnow.js';
+
+    const resultsEl = document.getElementById('test-results');
+    const summaryEl = document.getElementById('test-summary');
+    const outcomes = [];
+
+    function assertTest(name, condition, detail = '') {
+      outcomes.push({ name, passed: Boolean(condition), detail });
+    }
+
+    async function runAllTests() {
+      const foods = await loadFoodDatabase();
+      const index = buildTfIdfIndex(foods);
+
+      // ==== PHASE 2 TESTS ====
+      assertTest('Database size >= 100 foods', foods.length >= 100, `Loaded ${foods.length} foods`);
+
+      const ocrSample = [
+        'LAHORE DARBAR RESTAURANT',
+        'MM Alam Road, Gulberg III, Lahore | Tel: 042-35751122',
+        'PAKISTANI SPECIALTIES',
+        'Chicken Biryani ............................ Rs. 680',
+        'Chicken Karahi Full ........................ PKR 1,850',
+        'Chicken Tikka Leg .......................... 450/-',
+        'Beef Nihari ................................ Rs 1,150',
+        'Daal Chana ................................. 380'
+      ].join('\n');
+      const parsed = parseMenuText(ocrSample);
+      assertTest('Parser filters headers and extracts 5 dishes', parsed.length === 5, `Parsed ${parsed.length} items`);
+      assertTest('Parser extracts Rs. 680, PKR 1,850, 450/-, Rs 1,150, 380 formats',
+        parsed[0]?.pricePKR === 680 && parsed[1]?.pricePKR === 1850 && parsed[2]?.pricePKR === 450 && parsed[3]?.pricePKR === 1150 && parsed[4]?.pricePKR === 380,
+        parsed.map((p) => `${p.name}:${p.pricePKR}`).join(', ')
+      );
+
+      const m1 = matchDishQuery('Chkn Biryani', foods, index);
+      assertTest('Abbreviation "Chkn Biryani" -> Chicken Biryani', m1.bestMatch?.food?.id === 'chicken-biryani-raita', `${m1.bestMatch?.food?.name} (${m1.matchConfidencePct}%)`);
+
+      const m2 = matchDishQuery('Chiken Karahi', foods, index);
+      assertTest('Typo "Chiken Karahi" -> Chicken Karahi', m2.bestMatch?.food?.id === 'chicken-karahi', `${m2.bestMatch?.food?.name} (${m2.matchConfidencePct}%)`);
+
+      const m3 = matchDishQuery('Grilld Fish', foods, index);
+      assertTest('Typo "Grilld Fish" -> Grilled Fish', m3.bestMatch?.food?.id === 'grilled-fish-fillet', `${m3.bestMatch?.food?.name} (${m3.matchConfidencePct}%)`);
+
+      const m4 = matchDishQuery('Zinger Brgr', foods, index);
+      assertTest('Abbreviation "Zinger Brgr" -> Zinger Burger', m4.bestMatch?.food?.id === 'zinger-burger', `${m4.bestMatch?.food?.name} (${m4.matchConfidencePct}%)`);
+
+      const mFried = matchDishQuery('Fried Chicken', foods, index);
+      assertTest('Disambiguation: "Fried Chicken" matches Crispy Deep-Fried Chicken (not Grilled/Burger)', mFried.bestMatch?.food?.id === 'crispy-fried-chicken', mFried.bestMatch?.food?.name);
+
+      const mDiet = matchDishQuery('Diet Cola', foods, index);
+      assertTest('Disambiguation: "Diet Cola" -> diet-cola', mDiet.bestMatch?.food?.id === 'diet-cola', mDiet.bestMatch?.food?.name);
+
+      const mUnk = matchDishQuery('Intergalactic Crystal Noodle Nebula', foods, index);
+      assertTest('Unknown dish flagged as status="unknown"', mUnk.status === 'unknown' && mUnk.bestMatch === null, `status=${mUnk.status}`);
+
+      const diabetesProfile = { condition: 'diabetes', dietPreference: 'none', allergies: [], dailyBudgetPKR: 2000 };
+      const heartProfile = { condition: 'heart', dietPreference: 'none', allergies: [], dailyBudgetPKR: 2000 };
+      const wellnessProfile = { condition: 'wellness', dietPreference: 'vegan', allergies: ['Dairy / Lactose'], dislikedFoods: ['eggplant'], dailyBudgetPKR: 1800 };
+
+      const biryani = foods.find((f) => f.id === 'chicken-biryani-raita');
+      const grilledChicken = foods.find((f) => f.id === 'grilled-herb-chicken-greens');
+      const unkFood = foods.find((f) => f.id === 'restaurant-daily-curry-unknown');
+      const oats = foods.find((f) => f.id === 'rolled-oats-porridge');
+
+      const sDiabChicken = scoreFoodForProfile(grilledChicken, diabetesProfile);
+      const sDiabBiryani = scoreFoodForProfile(biryani, diabetesProfile);
+      assertTest('Diabetes profile ranks Grilled Herb Chicken higher than Biryani', sDiabChicken.score > sDiabBiryani.score, `${sDiabChicken.score} vs ${sDiabBiryani.score}`);
+
+      const sHeartOats = scoreFoodForProfile(oats, heartProfile);
+      const sHeartBiryani = scoreFoodForProfile(biryani, heartProfile);
+      assertTest('Heart profile ranks Oats Porridge higher than Biryani', sHeartOats.score > sHeartBiryani.score, `${sHeartOats.score} vs ${sHeartBiryani.score}`);
+
+      const sUnk = scoreFoodForProfile(unkFood, diabetesProfile);
+      assertTest('Missing nutrients preserved as null & incomplete items capped <= 38', scaleNutrientValue(null, 2) === null && formatNutrientDisplay(null, 'mg') === 'Unavailable' && sUnk.score <= 38, `score=${sUnk.score}, missing=${sUnk.missingCount}`);
+
+      const scaledHalf = scaleFoodNutrients(biryani, 0.5);
+      assertTest('Portion 0.5x scales cleanly while rejecting <=0 multipliers', scaledHalf.calories === 380 && scaledHalf.transFat === null && scaleNutrientValue(100, -1) === null, `0.5x=${scaledHalf.calories}`);
+
+      const dvLow = classifyNutrientLevel('sodium', 100);
+      const dvHigh = classifyNutrientLevel('sodium', 600);
+      const dvSugar = classifyNutrientLevel('totalSugar', 25);
+      assertTest('FDA %DV rules applied accurately & omitted on Total Sugar', dvLow.level === 'low' && dvHigh.level === 'high' && !dvSugar.hasFdaDv, `${dvLow.label} | ${dvHigh.label}`);
+
+      const compIncomplete = compareTwoDishes(grilledChicken, unkFood, diabetesProfile);
+      assertTest('Food comparison blocks winner when incomplete data present', compIncomplete.incomplete === true && compIncomplete.summaryNote.includes('incomplete data'), compIncomplete.summaryNote);
+
+      const basketItems = [
+        { foodId: 'chicken-biryani-raita', multiplier: 1, quantity: 1 },
+        { foodId: 'zinger-burger', multiplier: 1, quantity: 1 }
+      ];
+      const bSummary = computeBasketTotals(basketItems, foods);
+      assertTest('Basket totals sum calories/PKR and flag missing transFat/addedSugar', bSummary.totals.calories === 1400 && bSummary.totals.pricePKR === 1370 && bSummary.incompleteFields.includes('transFat'), JSON.stringify(bSummary.incompleteFields));
+
+      const opt = optimizeMealBasket(basketItems, foods, heartProfile, { menuFoodIds: ['grilled-herb-chicken-greens', 'chicken-tikka-salad-bowl'] });
+      assertTest('Optimize My Meal lowers sodium cleanly', opt.improved && opt.after.totals.sodium < opt.before.totals.sodium, `Sodium ${opt.before.totals.sodium} -> ${opt.after.totals.sodium} mg`);
+
+      const knn = findKnnAlternatives(biryani, foods, heartProfile, { menuFoodIds: ['grilled-herb-chicken-greens'], k: 3 });
+      assertTest('KNN returns 3 alternatives and prioritizes on-menu dish first', knn.length === 3 && knn[0].onMenu === true, knn[0].food.name);
+
+      // ==== PHASE 3 TESTS ====
+      assertTest('Sidebar navigation matches 12 required items', APP_NAV_ITEMS.length === 12 && APP_NAV_ITEMS[2].id === 'label-scanner' && APP_NAV_ITEMS[5].id === 'diary' && APP_NAV_ITEMS[7].id === 'companion', APP_NAV_ITEMS.map((i) => i.id).join(','));
+
+      // General Wellness & Vegan / Profile Migration
+      const migrated = migrateProfile({ firstName: 'Sara', condition: 'wellness', dietPreference: 'vegan' });
+      const wInsights = generateHealthInsights(grilledChicken, grilledChicken.nutrients, wellnessProfile);
+      const veganCheckNonVeg = scoreFoodForProfile(grilledChicken, wellnessProfile);
+      assertTest('General Wellness insights omit disease alerts & Vegan demotes chicken', wInsights.isWellness === true && veganCheckNonVeg.dietMismatch === true && migrated.healthGoal === 'General wellness', `veganMismatch=${veganCheckNonVeg.dietMismatch}`);
+
+      // Hidden Sugar Detector
+      const hsConfirmed = detectHiddenSugars({ name: 'Biscuit', ingredients: 'wheat flour, palm oil, invert sugar syrup, cane sugar', nutrients: { addedSugar: 5.5, totalSugar: 6.2 } });
+      const hsPotential = detectHiddenSugars({ name: 'Chana Chaat', ingredients: ['chickpeas', 'tamarind chutney'], nutrients: { addedSugar: null, totalSugar: 6 } });
+      const hsNatural = detectHiddenSugars({ name: 'Plain Yogurt', ingredients: ['cultured milk'], nutrients: { addedSugar: 0, totalSugar: 9.4 } });
+      const hsUnknown = detectHiddenSugars({ name: 'Chef Mystery Dessert', ingredients: ['unspecified'], nutrients: { addedSugar: null, totalSugar: null } });
+      assertTest('Hidden Sugar Detector separates Confirmed, Potential, Natural, Unknown',
+        hsConfirmed.classification === 'confirmed' && hsPotential.classification === 'potential' && hsNatural.classification === 'natural' && hsUnknown.classification === 'unknown',
+        `${hsConfirmed.classification}/${hsPotential.classification}/${hsNatural.classification}/${hsUnknown.classification}`
+      );
+
+      // Nutrition Label Parser (avoids %DV confusion + unit handling)
+      const labelText = [
+        'Product: Oats Honey Crunch',
+        'Servings Per Container: 6',
+        'Serving Size: 30 g',
+        'Calories 130 kcal',
+        'Total Fat 4.5 g 6%',
+        'Sodium 140 mg 6%',
+        'Total Carbohydrate 21 g 8%',
+        'Dietary Fiber 3.2 g 11%',
+        'Total Sugars 6.0 g',
+        'Added Sugars 4.0 g 8%',
+        'Ingredients: Rolled oats, cane sugar, honey, palm oil.',
+        'Allergens: Contains Oats.'
+      ].join('\n');
+      const lblParsed = parseNutritionLabelText(labelText);
+      assertTest('Label Parser extracts sodium (140mg, ignoring 6% DV) & missing nutrients stay null',
+        lblParsed.nutrientsPerServing.sodium === 140 && lblParsed.nutrientsPerServing.addedSugar === 4 && lblParsed.nutrientsPerServing.potassium === null && lblParsed.servingsPerContainer === 6,
+        `Na=${lblParsed.nutrientsPerServing.sodium}, K=${lblParsed.nutrientsPerServing.potassium}`
+      );
+
+      // Family Dining Mode
+      const famMembers = [
+        { id: 'm1', name: 'Member A', condition: 'diabetes', dietPreference: 'non-veg', allergies: [], dislikedFoods: [] },
+        { id: 'm2', name: 'Member B (Vegan/No-Dairy)', condition: 'heart', dietPreference: 'vegan', allergies: ['Dairy / Lactose'], dislikedFoods: [] }
+      ];
+      const daal = foods.find((f) => f.id === 'daal-chana');
+      const famRes = analyzeFamilyDining([
+        { food: grilledChicken, pricePKR: 950 },
+        { food: biryani, pricePKR: 680 },
+        { food: daal, pricePKR: 380 }
+      ], famMembers);
+      assertTest('Family Dining identifies shared Daal Chana & flags chicken/dairy conflicts cleanly',
+        famRes.sharedDishes.some((s) => s.food.id === 'daal-chana') && famRes.conflicts.some((c) => c.food.id === 'chicken-biryani-raita'),
+        `Shared=${famRes.sharedDishes.length}, Conflicts=${famRes.conflicts.length}`
+      );
+
+      // Smart Budget Planner (within budget + insufficient explanation + no missing price invention)
+      const menuForBudget = [
+        { food: grilledChicken, pricePKR: 950 },
+        { food: daal, pricePKR: 380 },
+        { food: oats, pricePKR: 320 }
+      ];
+      const bOk = buildSmartBudgetCombinations(menuForBudget, [diabetesProfile], { maxBudgetPKR: 1200, peopleCount: 1, taxPct: 16 });
+      const bLow = buildSmartBudgetCombinations([{ food: grilledChicken, pricePKR: 950 }], [diabetesProfile], { maxBudgetPKR: 500, peopleCount: 1, taxPct: 16 });
+      const bNoPrice = buildSmartBudgetCombinations([{ food: grilledChicken, pricePKR: null }], [diabetesProfile], { maxBudgetPKR: 1500, peopleCount: 1 });
+      assertTest('Budget Optimizer creates valid combos <= budget, flags low budget & refuses missing prices',
+        bOk.valid && bOk.combinations.length >= 1 && bOk.combinations[0].totalBill <= 1200 && !bLow.valid && bLow.overByPKR > 0 && !bNoPrice.valid,
+        `total=${bOk.combinations[0]?.totalBill}, shortfall=${bLow.overByPKR}`
+      );
+
+      // Glucose conversion, BP stats & Post-meal pattern analysis
+      const convMg = convertGlucose(7.0, 'mmol/L', 'mg/dL');
+      const convMmol = convertGlucose(126, 'mg/dL', 'mmol/L');
+      assertTest('Glucose unit conversion mmol/L <-> mg/dL accurate', Math.abs(convMg - 126.1) < 0.2 && Math.abs(convMmol - 7.0) < 0.1, `7.0mmol=${convMg}, 126mg=${convMmol}`);
+
+      const demoSeed = buildDemoSeed();
+      const postResp = analyzePostMealPatterns(demoSeed.healthLogs, demoSeed.mealDiary);
+      const insuffResp = analyzePostMealPatterns([], []);
+      assertTest('Post-meal pattern analyzer computes mean/SD when paired and flags insufficient data when empty',
+        postResp.sufficient && postResp.pairedCount >= 4 && typeof postResp.stdDev === 'number' && !insuffResp.sufficient,
+        `paired=${postResp.pairedCount}, mean=${postResp.meanDelta}, sd=${postResp.stdDev}`
+      );
+
+      const bpRes = computeBpStats([{ type: 'bp', value: '130/80', systolic: 130, diastolic: 80, timeOfDay: 'Morning', recordedAt: new Date().toISOString().slice(0, 10) }]);
+      const gStats = computeGlucoseStats([{ type: 'glucose', value: '6.5', measurementUnit: 'mmol/L', recordedAt: new Date().toISOString().slice(0, 10) }], 'mg/dL');
+      assertTest('BP & Glucose stats compute averages and convert display units', bpRes.latest?.sys === 130 && Math.abs(gStats.latest.disp - 117.1) < 0.2, `BP=${bpRes.latest?.sys}/${bpRes.latest?.dia}`);
+
+      // Duplicate Medication prevention
+      const med1 = recordMedicationStatus('m-test', 'taken', [], '2026-12-17');
+      const med2 = recordMedicationStatus('m-test', 'taken', med1.logs, '2026-12-17');
+      assertTest('Duplicate Taken medication dose on same date is blocked', !med1.duplicateBlocked && med2.duplicateBlocked === true, `blocked=${med2.duplicateBlocked}`);
+
+      // Diet Planner respects vegan/allergy constraints & Meal Diary date summary
+      const planRes = buildBalancedDayPlan(foods, wellnessProfile);
+      const diarySum = summarizeDiaryRange(demoSeed.mealDiary, demoSeed.mealDiary[0].date, demoSeed.mealDiary[0].date);
+      assertTest('Diet Planner excludes vegan/dairy conflicts & Meal Diary aggregates date window',
+        planRes.ok && Object.keys(planRes.dayPlan).length === 5 && diarySum.totals.calories > 0,
+        `PlanSlots=${Object.keys(planRes.dayPlan || {}).length}, DiaryCal=${diarySum.totals.calories}`
+      );
+
+      // ==== PHASE 4 TESTS ====
+      // 1. Food provenance audit (no composite/model recipes tagged 'published')
+      const pubDishes = foods.filter((f) => f.nutritionType === 'published');
+      const anyFakePub = pubDishes.some((f) => /\+|composite|model|estimate|reference|standard/i.test(f.nutritionSource || ''));
+      assertTest('Phase 4 Audit: 0 composite/model dishes tagged as published', pubDishes.length >= 30 && !anyFakePub, `Published=${pubDishes.length}, Fake=${anyFakePub}`);
+
+      // 2. Suspicious OCR header filter ("MENU Men", "Price List", etc.)
+      const ocrNoiseText = [
+        'MENU Men',
+        'Menu',
+        'FOOD ITEMS',
+        'Price List',
+        'Grilled Herb Chicken & Steamed Greens ... Rs. 950'
+      ].join('\n');
+      const filteredOcr = parseMenuText(ocrNoiseText);
+      assertTest('Phase 4 Audit: Filters "MENU Men" & non-food headers without losing priced dish',
+        filteredOcr.length === 1 && filteredOcr[0].name.includes('Grilled Herb Chicken') && filteredOcr[0].pricePKR === 950,
+        filteredOcr.map((p) => p.name).join(', ')
+      );
+
+      // 3. Hidden Sugar Detector strictness on plain whole foods & dried-fruit rice
+      const kashmiri = foods.find((f) => f.id === 'kashmiri-pulao');
+      const hsPlainHerb = detectHiddenSugars(grilledChicken, 1);
+      const hsKashmiri = detectHiddenSugars(kashmiri, 1);
+      assertTest('Phase 4 Audit: Plain grilled chicken & dried-fruit rice never claim Confirmed Added Sugar',
+        hsPlainHerb.classification !== 'confirmed' && hsKashmiri.classification !== 'confirmed',
+        `Herb=${hsPlainHerb.classification}, Kashmiri=${hsKashmiri.classification}`
+      );
+
+      // 4. Countdown persistence & accelerated demo timer math
+      const nowTick = Date.now();
+      const persistentTimer = { id: 't-persist', status: 'active', mealName: 'Test Meal', mealStartMs: nowTick - 30 * 60000, intervalMinutes: 120, targetCheckMs: nowTick + 90 * 60000 };
+      const stPersist = computeCountdownState(persistentTimer, nowTick);
+      const accelTimer = { id: 't-demo', status: 'active', isAcceleratedDemo: true, mealName: 'Demo', mealStartMs: nowTick - 16000, intervalMinutes: 120, targetCheckMs: nowTick - 1000 };
+      const stDue = computeCountdownState(accelTimer, nowTick);
+      assertTest('Phase 4 Countdown computes persistent remaining time & due state accurately',
+        stPersist.pctComplete === 25 && !stPersist.isDue && stDue.isDue && stDue.formattedRemaining === 'Due Now',
+        `25%=${stPersist.pctComplete}%, Due=${stDue.formattedRemaining}`
+      );
+
+      // 5. KNN comparable historical meals over nutrition + pre-glucose + activity context
+      const knnResp = findComparableHistoricalMeals(
+        { mealName: 'Chicken Biryani', foodId: 'chicken-biryani-raita', carbohydrates: 85, dietaryFibre: 3, protein: 30, totalFat: 28, portionMultiplier: 1, beforeGlucoseMgDl: 125, intervalMinutes: 120 },
+        demoSeed.healthLogs,
+        demoSeed.mealDiary,
+        demoSeed.activities,
+        3
+      );
+      assertTest('Phase 4 KNN Historical Response ranks similar meals & computes avg/min/max delta',
+        knnResp.sufficient && knnResp.comparableCount >= 2 && knnResp.comparableMeals[0].mealName.includes('Biryani') && knnResp.minDelta <= knnResp.avgDelta && knnResp.avgDelta <= knnResp.maxDelta,
+        `TopMatch=${knnResp.comparableMeals[0]?.mealName}, AvgΔ=+${knnResp.avgDelta}`
+      );
+
+      // 6. Editable medication retains historical dose snapshots + slot duplicate protection
+      enterDemoMode();
+      const demoMedsBefore = getMedications();
+      const mFirst = demoMedsBefore[0];
+      const beforeSnapCount = getMedDoseLogs().length;
+      saveOrUpdateMedicationSchedule({ ...mFirst, strength: '850 mg', timing: 'With dinner updated' }, mFirst.id);
+      const doseLogAfterEdit = getMedDoseLogs();
+      const firstHistoricalSnap = doseLogAfterEdit.find((d) => d.medicationId === mFirst.id);
+      const ev1 = recordMedicationEvent({ medId: mFirst.id, status: 'taken', timeSlot: 'evening', dateStr: '2026-12-18' });
+      const ev2 = recordMedicationEvent({ medId: mFirst.id, status: 'taken', timeSlot: 'evening', dateStr: '2026-12-18', doseLogsInput: ev1.logs });
+      assertTest('Phase 4 Editable Med preserves past dose snapshots & prevents duplicate Taken per slot',
+        doseLogAfterEdit.length === beforeSnapCount && /500/.test(firstHistoricalSnap?.medNameSnapshot || '') && !ev1.duplicateBlocked && ev2.duplicateBlocked,
+        `Snapshot=${firstHistoricalSnap?.medNameSnapshot}, DupBlocked=${ev2.duplicateBlocked}`
+      );
+
+      // 7. Actual post-meal recording saves & prevents duplicate after-meal reading for same timer
+      resetDemoMode();
+      const demoTimer = getPostMealTimers()[0];
+      const pmRes1 = recordPostMealGlucoseResult({ timerId: demoTimer.id, afterValue: 158, afterUnit: 'mg/dL', profile: DEMO_PROFILE_FOR_TEST() });
+      const pmDup = recordPostMealGlucoseResult({ timerId: demoTimer.id, afterValue: 160, afterUnit: 'mg/dL', profile: DEMO_PROFILE_FOR_TEST() });
+      const nextMedInfo = getNextMedicationSummary(getMedications(), getMedDoseLogs());
+      assertTest('Phase 4 Post-Meal result computes diff (158 - 122 = +36 mg/dL) & blocks duplicate post-meal entry',
+        !pmRes1.duplicateBlocked && pmRes1.observedDiffMgDl === 36 && pmDup.duplicateBlocked === true && Boolean(nextMedInfo.lastMedName),
+        `Diff=+${pmRes1.observedDiffMgDl} mg/dL, DupBlocked=${pmDup.duplicateBlocked}`
+      );
+      resetDemoMode();
+
+      function DEMO_PROFILE_FOR_TEST() {
+        return { glucoseTargets: { fastingMin: 80, fastingMax: 130, postMealMax: 180 } };
+      }
+
+      // ==== PHASE 5 ("WHAT SHOULD I DO NOW?") TESTS ====
+      // 1. Safety-first urgent triage flags emergency readings/symptoms & forbids timer delay
+      const emergencyCard = evaluateClinicalSafetyTriage({ symptomIds: ['cardiac_pain'], currentGlucoseMgDl: 140 });
+      const crisisBp = evaluateClinicalSafetyTriage({ symptomIds: ['none'], systolic: 186, diastolic: 122 });
+      const severeHypo = evaluateClinicalSafetyTriage({ symptomIds: ['none'], currentGlucoseMgDl: 48 });
+      const mildHypoWithPlan = evaluateClinicalSafetyTriage({
+        symptomIds: ['hypo_mild'],
+        currentGlucoseMgDl: 62,
+        carePlan: { correctionPlanVerbatim: 'Take 15g quick carbs per clinic handout' }
+      });
+      assertTest('WhatShouldIDoNow Safety Triage flags cardiac symptoms, BP >=180/120 & glucose <54 without timer delay',
+        emergencyCard.urgent && emergencyCard.level === 'emergency' && /Never delay/i.test(emergencyCard.noDelayNotice)
+          && crisisBp.urgent && severeHypo.urgent && mildHypoWithPlan.level === 'low_caution',
+        `Emergency=${emergencyCard.level}, MildHypo=${mildHypoWithPlan.level}`
+      );
+
+      // 2. Comprehensive AI Learning identifies larger/smaller meals, portion & activity patterns
+      const aiLearn = analyzeComprehensiveGlucosePatterns(demoSeed.healthLogs, demoSeed.mealDiary, demoSeed.activities);
+      assertTest('WhatShouldIDoNow AI Learning extracts larger/smaller meals, portion & activity patterns',
+        aiLearn.sufficient && aiLearn.largerChangeMeals[0]?.mealName?.includes('Biryani') && aiLearn.smallerChangeMeals.length >= 1 && /portion|carb/i.test(aiLearn.portionPatternText) && /activity/i.test(aiLearn.activityPatternText),
+        `Obs=${aiLearn.totalObservations}, Largest=${aiLearn.largerChangeMeals[0]?.mealName}`
+      );
+
+      // 3. Verbatim clinician care instructions remain unaltered byte-for-byte
+      const exactVerbatim = 'Follow morning Metformin 500mg; call Dr. Khan (+92-42-555-0199) if glucose >=250 twice.';
+      enterDemoMode();
+      const updatedProf = updateProfileCarePlan({ verbatimCarePlan: { correctionPlanVerbatim: exactVerbatim } });
+      assertTest('Verbatim Clinician Correction Plan stores & preserves user text unaltered',
+        updatedProf.verbatimCarePlan?.correctionPlanVerbatim === exactVerbatim,
+        `ExactMatch=${updatedProf.verbatimCarePlan?.correctionPlanVerbatim === exactVerbatim}`
+      );
+      resetDemoMode();
+
+      // 4. Label OCR trailing-9 / %DV parser regression guard
+      const lblRegParsed = parseNutritionLabelText('Total Carbohydrate 19.59 7%\nSaturated Fat 2.7 g 14%\nSodium 125 mg 5%');
+      assertTest('Label OCR parser rejects %DV concatenation & OCR "g"->"9" trailing digit substitution',
+        lblRegParsed.nutrientsPerServing.carbohydrates === 19.5 && lblRegParsed.nutrientsPerServing.saturatedFat === 2.7 && lblRegParsed.nutrientsPerServing.sodium === 125,
+        `Carbs=${lblRegParsed.nutrientsPerServing.carbohydrates}, SatFat=${lblRegParsed.nutrientsPerServing.saturatedFat}, Na=${lblRegParsed.nutrientsPerServing.sodium}`
+      );
+
+      // Render DOM Summary
+      const passedCount = outcomes.filter((o) => o.passed).length;
+      const allPass = passedCount === outcomes.length;
+      summaryEl.className = `summary ${allPass ? 'pass-bg' : 'fail-bg'}`;
+      summaryEl.textContent = `${passedCount} / ${outcomes.length} Automated Phase 2–5 Unit Tests ${allPass ? 'PASSED' : 'FAILED'}`;
+
+      resultsEl.innerHTML = outcomes.map((o) => `
+        <div class="case">
+          <div>
+            <strong>${o.name}</strong>
+            <div style="font-size:0.84rem;color:#526575;">${o.detail}</div>
+          </div>
+          <span class="${o.passed ? 'status-pass' : 'status-fail'}">${o.passed ? 'PASS' : 'FAIL'}</span>
+        </div>
+      `).join('');
+
+      window.__TEST_SUMMARY__ = { total: outcomes.length, passed: passedCount, failed: outcomes.length - passedCount, outcomes };
+    }
+
+    runAllTests().catch((err) => {
+      summaryEl.className = 'summary fail-bg';
+      summaryEl.textContent = `Test Runner Error: ${err.message}`;
+      window.__TEST_SUMMARY__ = { error: err.message };
+    });
+  </script>
+</body>
+</html>

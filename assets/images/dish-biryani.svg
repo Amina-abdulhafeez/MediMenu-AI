@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <defs>
+    <linearGradient id="bg-bir" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F1EA"/>
+      <stop offset="100%" stop-color="#EAE0D2"/>
+    </linearGradient>
+    <radialGradient id="rice-grad" cx="48%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFF5DC"/>
+      <stop offset="65%" stop-color="#F3CE7B"/>
+      <stop offset="100%" stop-color="#D99432"/>
+    </radialGradient>
+    <filter id="sh-bir" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#2E1E12" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="420" fill="url(#bg-bir)"/>
+
+  <!-- Main Biryani Stoneware Bowl -->
+  <g filter="url(#sh-bir)" transform="translate(232,216)">
+    <circle cx="0" cy="0" r="144" fill="#2A3439"/>
+    <circle cx="0" cy="0" r="126" fill="url(#rice-grad)"/>
+    <!-- Spiced Chicken Pieces -->
+    <ellipse cx="-32" cy="-24" rx="28" ry="18" fill="#B54B26" transform="rotate(-18 -32 -24)"/>
+    <ellipse cx="34" cy="18" rx="30" ry="19" fill="#A6411E" transform="rotate(24 34 18)"/>
+    <ellipse cx="-14" cy="42" rx="24" ry="16" fill="#BE542C" transform="rotate(8 -14 42)"/>
+    <!-- Saffron Rice & Crispy Onions -->
+    <g fill="#6B3416" opacity="0.7">
+      <path d="M-20 4 Q0 -4 14 6" stroke="#6B3416" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M12 -32 Q28 -26 38 -36" stroke="#6B3416" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-54 18 Q-38 12 -28 24" stroke="#6B3416" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- Fresh Cilantro Garnish -->
+    <g fill="#2E8B57">
+      <ellipse cx="4" cy="-10" rx="10" ry="5" transform="rotate(-24 4 -10)"/>
+      <ellipse cx="-8" cy="12" rx="10" ry="5" transform="rotate(32 -8 12)"/>
+      <ellipse cx="24" cy="-6" rx="9" ry="4.5" transform="rotate(14 24 -6)"/>
+    </g>
+  </g>
+
+  <!-- Cucumber Mint Raita Small Bowl -->
+  <g filter="url(#sh-bir)" transform="translate(435,286)">
+    <circle cx="0" cy="0" r="64" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="54" fill="#F2F7F4"/>
+    <g fill="#3E9A5C">
+      <circle cx="-14" cy="-10" r="4"/>
+      <circle cx="14" cy="-8" r="3.5"/>
+      <circle cx="2" cy="14" r="4"/>
+      <ellipse cx="0" cy="-2" rx="9" ry="4.5" transform="rotate(-20 0 -2)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <linearGradient id="bgBV" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" rx="24" fill="url(#bgBV)"/>
+  <circle cx="280" cy="220" r="130" fill="#FFFFFF" opacity="0.78"/>
+  <path d="M225 140 H335 L322 300 H238 Z" fill="#E0F2FE" stroke="#087F68" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M233 190 H327 L318 292 H242 Z" fill="#087F68" opacity="0.25"/>
+  <line x1="295" y1="95" x2="275" y2="260" stroke="#055B4A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="335" cy="145" r="22" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+  <rect x="30" y="26" width="136" height="32" rx="16" fill="#0284C7" opacity="0.14"/>
+  <text x="98" y="47" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#0369A1" text-anchor="middle">BEVERAGES</text>
+</svg>

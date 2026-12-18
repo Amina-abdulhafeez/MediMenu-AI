@@ -1,0 +1,411 @@
+/* ==========================================================================
+   MediMenu AI — Signature Motion & Animation System (css/motion.css)
+   GPU-friendly transforms & opacity only, pauses off-tab, respects reduced motion.
+   ========================================================================== */
+
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-press: 150ms;
+  --dur-hover: 240ms;
+  --dur-card: 290ms;
+  --dur-popup: 300ms;
+  --dur-page: 360ms;
+  --dur-feature: 850ms;
+  --dur-hero: 1000ms;
+  --dur-float: 7.5s;
+}
+
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
+}
+
+html, body, .card, .floating-top-nav, .mobile-bottom-nav, .modal-sheet, .modal-dialog {
+  transition: background-color 280ms var(--ease-smooth), color 220ms var(--ease-smooth), border-color 240ms var(--ease-smooth);
+}
+
+@keyframes staggerFadeUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stagger-card {
+  animation: staggerFadeUp var(--dur-page) var(--ease-spring) both;
+  animation-delay: calc(var(--stagger-i, 0) * 55ms);
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalSheetPop {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-backdrop { animation: modalBackdropIn 220ms var(--ease-smooth) both; }
+.modal-dialog, .modal-sheet { animation: modalSheetPop var(--dur-popup) var(--ease-spring) both; }
+
+@keyframes revealLift {
+  from { opacity: 0.78; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal-on-scroll {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-on-scroll.is-visible {
+  animation: revealLift 460ms var(--ease-spring) both;
+}
+
+@keyframes wordRevealUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.word-reveal {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes plateSettle {
+  from { opacity: 0; transform: scale(0.90) translateY(24px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes ingredientDropIn {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.86) rotate(-6deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+@keyframes scanBeamSweep {
+  0%, 100% { transform: translateY(-44%); opacity: 0.15; }
+  15%, 85% { opacity: 0.92; }
+  50% { transform: translateY(44%); }
+}
+@keyframes softPlateFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shadowBreath {
+  0%, 100% { transform: scale(1); opacity: 0.28; }
+  50% { transform: scale(0.94); opacity: 0.18; }
+}
+@keyframes calloutReveal {
+  from { opacity: 0; transform: translateX(10px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.hero-plate-stage { animation: plateSettle 1050ms var(--ease-spring) both; }
+.hero-plate-float { animation: softPlateFloat var(--dur-float) ease-in-out infinite; }
+.hero-plate-shadow { animation: shadowBreath var(--dur-float) ease-in-out infinite; }
+.plate-ingredient {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ingredientDropIn 900ms var(--ease-spring) both;
+}
+.plate-ing-1 { animation-delay: 140ms; }
+.plate-ing-2 { animation-delay: 260ms; }
+.plate-ing-3 { animation-delay: 380ms; }
+.plate-ing-4 { animation-delay: 480ms; }
+.plate-ing-5 { animation-delay: 580ms; }
+.plate-ing-6 { animation-delay: 680ms; }
+.plate-ing-7 { animation-delay: 780ms; }
+.plate-scan-beam { animation: scanBeamSweep 4.8s ease-in-out infinite; }
+
+.hero-callout-tag { animation: calloutReveal 680ms var(--ease-spring) both; }
+.hero-callout-1 { animation-delay: 520ms; }
+.hero-callout-2 { animation-delay: 680ms; }
+.hero-callout-3 { animation-delay: 840ms; }
+.hero-callout-4 { animation-delay: 1000ms; }
+
+@keyframes scannerLaserDown {
+  0%, 100% { top: 6%; opacity: 0.28; }
+  12%, 88% { opacity: 0.96; }
+  50% { top: 88%; }
+}
+@keyframes bracketPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(32, 217, 245, 0.55)); }
+}
+.scanner-stage.is-scanning .scanner-laser-line { animation: scannerLaserDown 2.2s ease-in-out infinite; }
+.scanner-bracket { animation: bracketPulse 3.2s ease-in-out infinite; }
+
+@keyframes heartLubDub {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.045); }
+  26% { transform: scale(0.99); }
+  36% { transform: scale(1.028); }
+  52% { transform: scale(1); }
+}
+@keyframes ecgDashFlow { to { stroke-dashoffset: -160; } }
+@keyframes dropletFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.02); }
+}
+@keyframes orbitGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.heart-beat-svg { transform-origin: center; animation: heartLubDub 2.4s ease-in-out infinite; }
+.ecg-trace-path { stroke-dasharray: 160; animation: ecgDashFlow 3.4s linear infinite; }
+.droplet-float-svg { animation: dropletFloat 6.2s ease-in-out infinite; }
+.wellness-orbit-ring { transform-origin: center; animation: orbitGlow 18s linear infinite; }
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.compare-enter-left { animation: slideFromLeft 420ms var(--ease-spring) both; }
+.compare-enter-right { animation: slideFromRight 420ms var(--ease-spring) both; }
+
+@keyframes daySlideIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.planner-day-animate { animation: daySlideIn 320ms var(--ease-spring) both; }
+
+@keyframes sugarCubeDrop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.sugar-cube-3d {
+  animation: sugarCubeDrop 380ms var(--ease-spring) both;
+  animation-delay: calc(var(--cube-i, 0) * 65ms);
+}
+
+.fly-basket-dot {
+  position: fixed;
+  z-index: 9999;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #794CFF, #20D9F5);
+  box-shadow: 0 6px 18px rgba(121, 76, 255, 0.45);
+  pointer-events: none;
+  transition: transform 520ms var(--ease-spring), opacity 520ms var(--ease-smooth);
+}
+.fly-basket-photo {
+  position: fixed;
+  z-index: 9999;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  background: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(121, 76, 255, 0.48);
+  pointer-events: none;
+  transition: transform 520ms var(--ease-spring), opacity 520ms var(--ease-smooth);
+}
+@keyframes basketPopBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22); }
+  70% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.basket-bounce-pop {
+  animation: basketPopBounce 440ms var(--ease-pop) both;
+}
+
+/* Dashboard Living Assistant: Time-Sensitive Sky & Hot Meal Steam */
+.dash-sky-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  margin-bottom: 6px;
+}
+.dash-sky-orb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.sky-morning .dash-sky-orb {
+  background: radial-gradient(circle, #FFF3B0 10%, #FACC15 65%, #FF8A3D 100%);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+  animation: sunPulse 3.6s ease-in-out infinite;
+}
+.sky-day .dash-sky-orb {
+  background: radial-gradient(circle, #FFFFFF 15%, #38BDF8 80%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+}
+.sky-evening .dash-sky-orb {
+  background: linear-gradient(135deg, #FF8A3D, #FF587E);
+  box-shadow: 0 0 12px rgba(255, 138, 61, 0.75);
+}
+.sky-night .dash-sky-orb {
+  background: radial-gradient(circle at 30% 30%, #E0E7FF, #794CFF);
+  box-shadow: 0 0 12px rgba(121, 76, 255, 0.75);
+  animation: sunPulse 4.2s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+.dash-steam-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.dash-steam-wisp {
+  position: absolute;
+  bottom: 48%;
+  width: 18px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.48), rgba(255,255,255,0));
+  filter: blur(5px);
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+.dash-steam-wisp:nth-child(1) { left: 42%; animation-delay: 0s; }
+.dash-steam-wisp:nth-child(2) { left: 50%; animation-delay: 1.05s; height: 54px; }
+.dash-steam-wisp:nth-child(3) { left: 57%; animation-delay: 2.1s; }
+@keyframes steamRise {
+  0% { transform: translateY(10px) scaleX(0.8); opacity: 0; }
+  35% { opacity: 0.65; }
+  100% { transform: translateY(-48px) scaleX(1.55); opacity: 0; }
+}
+
+/* Scanner Rows, Label Magnifier, & Comparison Face-Off */
+@keyframes scannerRowIn {
+  from { opacity: 0; transform: translateX(-14px); background: rgba(32, 217, 245, 0.16); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.scanner-row-reveal {
+  animation: scannerRowIn 380ms var(--ease-spring) both;
+  animation-delay: calc(var(--row-i, 0) * 55ms);
+}
+.label-highlight-pulse {
+  border-color: rgba(255, 88, 126, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(255, 88, 126, 0.08);
+}
+.compare-faceoff-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+.compare-vs-badge {
+  align-self: center;
+  justify-self: center;
+  flex-shrink: 0;
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #794CFF, #20D9F5);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 12px 28px rgba(121, 76, 255, 0.35);
+  animation: vsPulse 2.4s ease-in-out infinite;
+}
+@keyframes vsPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+.compare-winner-card {
+  border: 2px solid var(--mint-deep) !important;
+  box-shadow: 0 14px 32px rgba(8, 127, 104, 0.14);
+}
+@media (max-width: 820px) {
+  .compare-faceoff-grid {
+    grid-template-columns: 1fr;
+  }
+  .compare-vs-badge {
+    margin: -6px auto;
+  }
+}
+
+/* Optimizer Slide-In & Diary Journey Line */
+@keyframes slideRevealDown {
+  from { opacity: 0; transform: translateY(-14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.optimizer-slide-in {
+  animation: slideRevealDown 360ms var(--ease-spring) both;
+}
+.diary-timeline-rail {
+  position: relative;
+  padding-left: 14px;
+  border-left: 2px dashed rgba(121, 76, 255, 0.32);
+  display: grid;
+  gap: 10px;
+}
+.droplet-flow-particles {
+  animation: dropletBubbleRise 3.2s ease-in-out infinite;
+}
+@keyframes dropletBubbleRise {
+  0%, 100% { transform: translateY(2px); opacity: 0.55; }
+  50% { transform: translateY(-6px); opacity: 0.98; }
+}
+@keyframes avatarEntrance {
+  from { opacity: 0; transform: scale(0.75) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.profile-avatar-pop {
+  animation: avatarEntrance 420ms var(--ease-pop) both;
+}
+
+/* 5-Step Storyboard Animations (How It Works) */
+.story-menu-folder {
+  transition: transform 650ms var(--ease-spring), opacity 500ms var(--ease-smooth);
+  transform-origin: left center;
+}
+[data-active-step="1"] .story-menu-folder {
+  transform: perspective(700px) rotateY(-6deg) scale(1.02);
+}
+[data-active-step="2"] .story-scanner-bar {
+  animation: scannerLaserDown 1.9s ease-in-out infinite;
+  opacity: 1;
+}
+[data-active-step="3"] .story-rank-top {
+  transform: translateY(-64px) scale(1.04);
+  border-color: var(--mint) !important;
+  box-shadow: 0 12px 26px rgba(56, 230, 161, 0.22);
+}
+[data-active-step="3"] .story-rank-mid {
+  transform: translateY(62px);
+  opacity: 0.72;
+}
+[data-active-step="4"] .story-basket-token {
+  transform: translate3d(0, -10px, 0) scale(1.01);
+  opacity: 1;
+}
+[data-active-step="5"] .story-health-orb {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

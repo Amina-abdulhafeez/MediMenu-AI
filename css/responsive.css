@@ -1,0 +1,431 @@
+/* ==========================================================================
+   MediMenu AI — Responsive Breakpoints (css/responsive.css)
+   Desktop, Tablet (<= 1024px), Mobile (<= 768px)
+   ========================================================================== */
+
+/* Desktop (>= 960px): Show Floating Nav ONLY, Hide Mobile Bottom Nav */
+@media (min-width: 960px) {
+  .mobile-bottom-nav,
+  .mobile-menu-toggle,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .floating-nav-link {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+  .floating-cond-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 1220px) {
+  .kpi-grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dish-cards-grid,
+  .budget-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ring-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .selectable-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .two-col-grid,
+  .condition-grid,
+  .demo-preview-grid,
+  .dash-hero-card,
+  .dash-grid,
+  .scanner-grid,
+  .comparison-grid,
+  .analytics-grid-2,
+  .waiter-card-bilingual,
+  .workflow-scroll-grid,
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-stage-wrap {
+    position: static;
+  }
+  .hero-3d-stage {
+    min-height: 530px;
+  }
+  .dash-overview-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-recent-2 {
+    grid-template-columns: 1fr;
+  }
+  .knn-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .health-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Navigation (<= 959px): Show Bottom Nav ONLY, Hide Desktop Top Links */
+@media (max-width: 959px) {
+  .floating-top-nav-wrap {
+    padding: 10px 14px 4px;
+  }
+  .floating-top-nav {
+    padding: 8px 12px;
+  }
+  .floating-nav-links,
+  .floating-cond-badge {
+    display: none !important;
+  }
+  .workspace-subnav {
+    padding: 0 14px;
+  }
+  .workspace-subnav-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .subnav-pill {
+    white-space: nowrap;
+  }
+  .app-main {
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: 84px;
+  }
+
+  /* Mobile Bottom Navigation (6 Compact Destinations) */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    font-weight: 600;
+    border-radius: 10px;
+    min-width: 0;
+  }
+  .mobile-nav-btn span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .mobile-nav-btn.active {
+    color: var(--violet);
+    background: var(--soft-mint);
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .nutrient-grid-2,
+  .knn-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-dialog {
+    padding: 18px;
+    max-height: 92vh;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .landing-nav-inner {
+    gap: 8px;
+  }
+  .brand-lockup {
+    gap: 6px;
+    flex-shrink: 0;
+    width: auto;
+    min-width: fit-content;
+  }
+  .brand-lockup img {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-text {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .brand-name {
+    font-size: 0.90rem;
+    white-space: nowrap;
+  }
+  .brand-tagline {
+    display: none;
+  }
+  .landing-nav .btn-watch-demo-nav {
+    display: none;
+  }
+  .btn-watch-demo-nav {
+    padding: 5px 9px;
+    font-size: 0.74rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .floating-top-nav {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .floating-nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn {
+    white-space: normal;
+  }
+  .panel-head {
+    flex-wrap: wrap;
+  }
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .app-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .header-greeting {
+    min-width: 0;
+  }
+  .header-greeting h1 {
+    font-size: 1.08rem;
+  }
+  .header-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .header-right .badge {
+    display: none;
+  }
+  .profile-pill {
+    padding: 3px;
+  }
+  .dash-overview-3 {
+    grid-template-columns: 1fr;
+  }
+  .dash-hero-card {
+    padding: 24px 20px;
+  }
+  .dash-hero-plate-img {
+    width: 170px;
+    height: 170px;
+  }
+  .hero-3d-stage {
+    min-height: 675px;
+    border-radius: 22px;
+  }
+  .hero-burger-video-wrap {
+    top: 48px;
+    bottom: auto;
+    height: 256px;
+    padding: 4px 10px 4px;
+  }
+  .hero-plates-wrap {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(226px, 66%);
+    padding: 0;
+  }
+  .burger-scan-brackets {
+    left: 18%;
+    right: 18%;
+    top: 46px;
+    bottom: auto;
+    height: 254px;
+  }
+  .burger-ai-status {
+    top: 8px;
+    font-size: 0.68rem;
+    padding: 4px 11px;
+  }
+  .burger-ing-label {
+    padding: 4px 8px;
+    font-size: 0.64rem;
+    max-width: 124px;
+  }
+  .burger-ing-label strong { font-size: 0.64rem; }
+  .burger-ing-label small { font-size: 0.56rem; }
+  .burger-nutrient-card {
+    padding: 4px 5px;
+    gap: 4px;
+    border-radius: 10px;
+    width: 76px;
+  }
+  .burger-nut-ring {
+    width: 18px;
+    height: 18px;
+  }
+  .burger-nut-meta small { font-size: 0.53rem; }
+  .burger-nut-meta strong { font-size: 0.68rem; white-space: nowrap; }
+  .burger-insights-panel {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: 58px;
+    padding: 8px 10px;
+  }
+  .bi-insights-tags {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .bi-tag { font-size: 0.58rem; }
+  .hero-health-caption {
+    bottom: 60px;
+    left: 10px;
+    right: 10px;
+    text-align: center;
+  }
+  .hero-hover-tooltip {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    z-index: 8;
+    padding: 5px 10px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+  .hero-health-duo {
+    left: 50%;
+    right: auto;
+    top: 318px;
+    transform: translateX(-50%) scale(0.76);
+    transform-origin: top center;
+  }
+  .hero-alt-transform-card {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    font-size: 0.70rem;
+    padding: 7px 10px;
+  }
+  .hero-3d-callout {
+    padding: 6px 9px;
+  }
+  .hero-3d-callout-meta strong {
+    font-size: 0.8rem;
+  }
+  .hero-cinema-controls {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 5px 8px;
+    border-radius: 16px;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .hero-scene-pill {
+    font-size: 0.66rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-ctrl-btn {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+  .hero-scene-dots {
+    display: none;
+  }
+  .app-content {
+    padding: 16px 16px 96px;
+  }
+  .onboarding-card {
+    padding: 24px 18px;
+  }
+  .stepper,
+  .form-grid,
+  .selectable-grid,
+  .selectable-grid-4,
+  .meal-slots-grid,
+  .health-cards-grid,
+  .dish-cards-grid,
+  .budget-cards-grid,
+  .ring-grid,
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .week-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-floating-card {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+  }
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-pill-text {
+    display: none;
+  }
+  .toast-container {
+    top: auto;
+    bottom: 84px;
+    right: 14px;
+    left: 14px;
+    max-width: none;
+  }
+}

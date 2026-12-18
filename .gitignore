@@ -1,0 +1,23 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+tmp/
+temp/
+__pycache__/
+*.py[cod]
+
+# Optional local dev tools & user exports
+node_modules/
+.env
+*.bak
+*.orig
+MediMenu-AI-Personal-Export-*.json
+MediMenu-AI-Health-Report-*.pdf
