@@ -1,11 +1,23 @@
 # MediMenu AI
 
+> [!TIP]
+> **[🚀 Open the live MediMenu AI website →](https://amina-abdulhafeez.github.io/MediMenu-AI/)**
+>
+> [amina-abdulhafeez.github.io/MediMenu-AI/](https://amina-abdulhafeez.github.io/MediMenu-AI/)  
+> Choose **Watch Live Demo** for a guided tour in English or Urdu.
+
+[GitHub repository](https://github.com/Amina-abdulhafeez/MediMenu-AI) · [Project report (PDF)](MediMenu-AI-Report.pdf)
+
 **Scan Smart. Eat Better. Live Healthier.**
 
 **Project Title:** AI-Powered Restaurant Menu Analysis, Personalized Food Ranking and Health Management System for Diabetic, Cardiac & General Wellness Users
 
-**Author:** Amina Abdul Hafeez  
-[Project report](MediMenu-AI-Report.pdf)
+| Project details | |
+| --- | --- |
+| **Student** | Amina Abdul Hafeez |
+| **SAP ID** | 70175294 |
+| **Course** | Introduction to Artificial Intelligence |
+| **Instructor** | Sir Awais Qureshi |
 
 ---
 
